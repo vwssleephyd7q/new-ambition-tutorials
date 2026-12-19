@@ -13,9 +13,7 @@
   "google_reviews_count": "Reviewed by Students & Parents",
   "google_rating_text_en": "4.7★ on Google · Reviewed by Students & Parents",
   "google_rating_text_hi": "4.7★ Google रेटिंग · छात्रों और अभिभावकों की राय",
-  "maps_url": "",
-  "instagram_url": "",
-  "facebook_url": "",
-  "gallery": [],
-  "_placeholder_note": "TODO: verify with founder — add exact Google Maps URL, Instagram URL, and Facebook URL"
+  "maps_url": "https://www.google.com/maps/place/New+Ambition+Tutorials/@25.2881666,82.9993807,17z/data=!3m1!4b1!4m6!3m5!1s0x398e31e359b64eb9:0x32edec90709bb768!8m2!3d25.2881666!4d83.0019556!16s%2Fg%2F11b6gfbyb3?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "instagram_url": "https://www.instagram.com/__newambitiontutorials__",
+  "facebook_url": "https://www.facebook.com/people/New-Ambition-Tutorials/61560515015331/"
 }
