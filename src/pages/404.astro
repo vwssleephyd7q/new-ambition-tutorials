@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+
+const waUrl = `https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(
+  'Hello New Ambition Tutorials, I could not find a page on the website and need batch details.'
+)}`;
+---
+
+<BaseLayout
+  lang="en"
+  title={`Page Not Found | ${site.institute_name}`}
+  description="The page you requested could not be found. Visit Home or Courses & Fees at New Ambition Tutorials, Ravindrapuri, Varanasi."
+  altPath="/hi/"
+>
+  <section class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+    <div class="max-w-2xl mx-auto p-6 sm:p-10 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-sm text-center space-y-5">
+      <p class="inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-[var(--nat-accent-soft)] text-[var(--nat-accent)]">
+        404
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-bold text-[var(--nat-ink)] leading-[1.35]">
+        Page Not Found / पेज नहीं मिला
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--nat-muted)] leading-[1.65]">
+        The link may have moved or been mistyped. You can return to the home page, check active batches and fees, or message us on WhatsApp.
+      </p>
+      <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">
+        यह लिंक उपलब्ध नहीं है। आप होम पेज, कोर्स और फीस पेज पर जा सकते हैं या व्हाट्सएप पर पूछ सकते हैं।
+      </p>
+
+      <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 pt-2">
+        <a href="/" class="nat-btn-primary w-full sm:w-auto text-sm">
+          <Icon name="arrow-back" size={17} />
+          <span>Home</span>
+        </a>
+        <a href="/courses" class="nat-btn-secondary w-full sm:w-auto text-sm">
+          <Icon name="book" size={17} class="text-[var(--nat-accent)]" />
+          <span>Courses &amp; Fees</span>
+        </a>
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nat-btn-whatsapp w-full sm:w-auto text-sm"
+        >
+          <Icon name="whatsapp" size={17} />
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

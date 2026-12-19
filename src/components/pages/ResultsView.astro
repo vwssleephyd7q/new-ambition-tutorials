@@ -35,7 +35,6 @@ const copy = isHi
   ? {
       pageTitle: 'छात्रों के रिजल्ट और फोटो गैलरी',
       pageSub: `UP Board, CBSE और CUET / BHU एंट्रेंस के परिणाम। ${site.google_rating_text_hi}`,
-      placeholderBadge: 'सत्यापन बाकी (TODO)',
       galleryTitle: 'सेंटर और क्लासरूम गैलरी',
       gallerySub: 'रवींद्रपुरी सेंटर के क्लासरूम, टेस्ट डे और डाउट सेशन की झलक।',
       emptySlots: [
@@ -53,7 +52,6 @@ const copy = isHi
   : {
       pageTitle: 'Results & Centre Gallery',
       pageSub: `Board exam scores and CUET / BHU Entrance selections. ${site.google_rating_text_en}`,
-      placeholderBadge: 'Placeholder — verify with founder',
       galleryTitle: 'Centre & Classroom Gallery',
       gallerySub: 'Photos from our Ravindrapuri classrooms, test days, and doubt sessions.',
       emptySlots: [
@@ -82,7 +80,6 @@ const copy = isHi
   <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
     {
       results.map((res) => {
-        const isTodo = res.body?.includes('TODO');
         const name = isHi ? res.data.student_name_hi : res.data.student_name_en;
         const exam = isHi ? res.data.exam_hi : res.data.exam_en;
         const school = isHi ? res.data.school_or_college_hi : res.data.school_or_college_en;
@@ -99,16 +96,9 @@ const copy = isHi
                   class="w-full h-48 object-cover object-top rounded-xl border border-[var(--nat-border)]"
                 />
               )}
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="nat-badge px-2.5 py-1 rounded-md bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] text-xs font-semibold">
-                  {exam} · {res.data.year}
-                </span>
-                {isTodo && (
-                  <span class="nat-badge px-2 py-0.5 rounded bg-[var(--nat-surface-alt)] text-[var(--nat-muted)] text-[11px] font-medium">
-                    {copy.placeholderBadge}
-                  </span>
-                )}
-              </div>
+              <span class="nat-badge px-2.5 py-1 rounded-md bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] text-xs font-semibold">
+                {exam} · {res.data.year}
+              </span>
               <p class="text-xl font-bold text-[var(--nat-ink)]">{res.data.score_or_rank}</p>
               <h2 class="text-base font-bold text-[var(--nat-ink)]">{name}</h2>
               {school && <p class="text-xs text-[var(--nat-muted)]">{school}</p>}

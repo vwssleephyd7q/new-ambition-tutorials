@@ -32,7 +32,6 @@ const copy = isHi
       teachersSub: 'अनुभवी फैकल्टी जो हर छात्र की पढ़ाई और कॉपी पर ध्यान देते हैं।',
       qualificationLabel: 'योग्यता',
       experienceLabel: 'अनुभव',
-      placeholderBadge: 'सत्यापन बाकी (TODO)',
     }
   : {
       pageTitle: 'About Us & Faculty',
@@ -52,7 +51,6 @@ const copy = isHi
       teachersSub: 'Dedicated subject teachers who know every student in their batch.',
       qualificationLabel: 'Qualification',
       experienceLabel: 'Experience',
-      placeholderBadge: 'Verify details with founder',
     };
 ---
 
@@ -97,7 +95,6 @@ const copy = isHi
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       {
         teachers.map((t) => {
-          const isTodo = t.body?.includes('TODO');
           const name = isHi ? t.data.name_hi : t.data.name_en;
           const subject = isHi ? t.data.subject_hi : t.data.subject_en;
           const qual = isHi ? t.data.qualification_hi : t.data.qualification_en;
@@ -120,14 +117,7 @@ const copy = isHi
                   </div>
                 )}
 
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-lg font-bold text-[var(--nat-ink)]">{name}</h3>
-                  {isTodo && (
-                    <span class="nat-badge px-2 py-0.5 rounded bg-[var(--nat-surface)] border border-[var(--nat-border)] text-[var(--nat-muted)] text-[11px]">
-                      {copy.placeholderBadge}
-                    </span>
-                  )}
-                </div>
+                <h3 class="text-lg font-bold text-[var(--nat-ink)]">{name}</h3>
                 <p class="text-sm font-semibold text-[var(--nat-accent)]">{subject}</p>
                 <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">{bio}</p>
               </div>

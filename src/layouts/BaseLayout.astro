@@ -29,12 +29,13 @@ const siteDisplayName = lang === 'hi' ? site.institute_name_hi : site.institute_
 
 const orgSchema = {
   '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
+  '@type': ['EducationalOrganization', 'LocalBusiness'],
   name: site.institute_name,
   alternateName: site.institute_name_hi,
   foundingDate: String(site.established),
   telephone: site.phone_display,
   url: baseOrigin,
+  openingHours: ['Mo-Tu 16:00-20:00', 'We 16:00-20:30', 'Th-Sa 16:00-20:00'],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'K-K, B27/35-5, Ravindrapuri Rd, next to Agrim Hospital, Ravindrapuri, Bhelupur',

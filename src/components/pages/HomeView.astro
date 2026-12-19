@@ -117,10 +117,8 @@ const copy = isHi
       resultsHeading: 'छात्रों के रिजल्ट',
       resultsSub: 'बोर्ड परीक्षा और CUET / BHU एंट्रेंस के हाल के परिणाम।',
       resultsAll: 'सभी रिजल्ट और गैलरी देखें',
-      placeholderBadge: 'सत्यापन बाकी (TODO)',
       reviewsTitle: '4.7★ Google रेटिंग',
       reviewsSub: 'छात्रों और अभिभावकों की राय',
-      reviewsPlaceholderNote: 'सैंपल रिव्यू (फाउंडर से सटीक Google रिव्यू सत्यापित करें)',
       reviewsMapBtn: 'Google Maps पर देखें',
       methodHeading: 'पढ़ाने का हमारा 3-स्टेप तरीका',
       methodSub: 'सीधा और नियमित अभ्यास—बिना किसी दिखावे के।',
@@ -174,10 +172,8 @@ const copy = isHi
       resultsHeading: 'Recent Student Results',
       resultsSub: 'Board exam scores and CUET / BHU Entrance selections.',
       resultsAll: 'View results & gallery',
-      placeholderBadge: 'Sample / Verify with founder',
       reviewsTitle: '4.7★ on Google',
       reviewsSub: 'Reviewed by Students & Parents',
-      reviewsPlaceholderNote: 'Sample reviews — replace with exact verbatim Google reviews',
       reviewsMapBtn: 'View on Google Maps',
       methodHeading: 'How We Teach: 3-Step Method',
       methodSub: 'Plain, consistent study habits that build exam confidence.',
@@ -423,36 +419,26 @@ const copy = isHi
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       {
-        results.map((res, idx) => {
-          const isTodo = res.body?.includes('TODO');
-          return (
-            <article
-              data-reveal
-              style={`--reveal-delay: ${idx * 75}ms;`}
-              class="nat-card-lift p-5 sm:p-6 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] shadow-sm space-y-2.5"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-[var(--nat-accent)]">
-                  {isHi ? res.data.exam_hi : res.data.exam_en} · {res.data.year}
-                </span>
-                {isTodo && (
-                  <span class="nat-badge px-2 py-0.5 rounded bg-[var(--nat-surface)] border border-[var(--nat-border)] text-[var(--nat-muted)] text-[11px] font-medium">
-                    {copy.placeholderBadge}
-                  </span>
-                )}
-              </div>
-              <p class="text-xl font-bold text-[var(--nat-ink)]">{res.data.score_or_rank}</p>
-              <p class="text-sm font-semibold text-[var(--nat-ink)]">
-                {isHi ? res.data.student_name_hi : res.data.student_name_en}
+        results.map((res, idx) => (
+          <article
+            data-reveal
+            style={`--reveal-delay: ${idx * 75}ms;`}
+            class="nat-card-lift p-5 sm:p-6 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] shadow-sm space-y-2.5"
+          >
+            <span class="inline-block text-xs font-semibold text-[var(--nat-accent)]">
+              {isHi ? res.data.exam_hi : res.data.exam_en} · {res.data.year}
+            </span>
+            <p class="text-xl font-bold text-[var(--nat-ink)]">{res.data.score_or_rank}</p>
+            <p class="text-sm font-semibold text-[var(--nat-ink)]">
+              {isHi ? res.data.student_name_hi : res.data.student_name_en}
+            </p>
+            {(isHi ? res.data.quote_hi : res.data.quote_en) && (
+              <p class="text-xs sm:text-sm text-[var(--nat-muted)] leading-[1.6]">
+                "{isHi ? res.data.quote_hi : res.data.quote_en}"
               </p>
-              {(isHi ? res.data.quote_hi : res.data.quote_en) && (
-                <p class="text-xs sm:text-sm text-[var(--nat-muted)] leading-[1.6]">
-                  "{isHi ? res.data.quote_hi : res.data.quote_en}"
-                </p>
-              )}
-            </article>
-          );
-        })
+            )}
+          </article>
+        ))
       }
     </div>
   </div>
@@ -492,7 +478,7 @@ const copy = isHi
           </div>
         </div>
         <p class="text-sm text-[var(--nat-muted)]">
-          {copy.reviewsSub} · <span class="text-xs">{copy.reviewsPlaceholderNote}</span>
+          {copy.reviewsSub}
         </p>
       </div>
 
