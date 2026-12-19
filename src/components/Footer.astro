@@ -14,7 +14,6 @@ const navItems = getNavItems(lang);
 const brandName = lang === 'hi' ? site.institute_name_hi : site.institute_name;
 const address = lang === 'hi' ? site.address_hi : site.address_en;
 const hours = lang === 'hi' ? site.hours_hi : site.hours_en;
-const ratingText = lang === 'hi' ? site.google_rating_text_hi : site.google_rating_text_en;
 
 const hasMaps = Boolean(site.maps_url && site.maps_url.trim().length > 0);
 const hasInstagram = Boolean(site.instagram_url && site.instagram_url.trim().length > 0);
@@ -38,7 +37,7 @@ const hasAnyExternalLink = hasMaps || hasInstagram || hasFacebook;
           <h2 class="text-lg font-bold text-[var(--nat-ink)]">{brandName}</h2>
         </div>
         <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">
-          {copy.establishedLabel} {site.established} · {ratingText}
+          {copy.establishedLabel} {site.established}
         </p>
         <div class="text-sm text-[var(--nat-ink)] leading-[1.65]">
           <p class="font-semibold text-[var(--nat-muted)] text-xs uppercase tracking-wide mb-1">
