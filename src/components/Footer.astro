@@ -1,0 +1,147 @@
+---
+import site from '../data/site.json';
+import { getNavItems, UI_COPY, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = UI_COPY[lang];
+const navItems = getNavItems(lang);
+
+const brandName = lang === 'hi' ? site.institute_name_hi : site.institute_name;
+const address = lang === 'hi' ? site.address_hi : site.address_en;
+const hours = lang === 'hi' ? site.hours_hi : site.hours_en;
+const ratingText = lang === 'hi' ? site.google_rating_text_hi : site.google_rating_text_en;
+
+const hasMaps = Boolean(site.maps_url && site.maps_url.trim().length > 0);
+const hasInstagram = Boolean(site.instagram_url && site.instagram_url.trim().length > 0);
+const hasFacebook = Boolean(site.facebook_url && site.facebook_url.trim().length > 0);
+const hasAnyExternalLink = hasMaps || hasInstagram || hasFacebook;
+---
+
+<footer class="border-t border-[var(--nat-border)] bg-[var(--nat-surface)] text-[var(--nat-ink)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Column 1: Institute & Address -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="/uploads/New-Ambition-tutorials-logo-1.png"
+            alt={brandName}
+            width="36"
+            height="36"
+            class="w-9 h-9 object-contain shrink-0"
+          />
+          <h2 class="text-lg font-bold text-[var(--nat-ink)]">{brandName}</h2>
+        </div>
+        <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">
+          {copy.establishedLabel} {site.established} · {ratingText}
+        </p>
+        <div class="text-sm text-[var(--nat-ink)] leading-[1.65]">
+          <p class="font-semibold text-[var(--nat-muted)] text-xs uppercase tracking-wide mb-1">
+            {copy.addressLabel}
+          </p>
+          <p>{address}</p>
+        </div>
+        <div class="text-sm text-[var(--nat-ink)] leading-[1.65]">
+          <p class="font-semibold text-[var(--nat-muted)] text-xs uppercase tracking-wide mb-1">
+            {copy.hoursLabel}
+          </p>
+          <p>{hours}</p>
+        </div>
+      </div>
+
+      <!-- Column 2: Quiet Quick Links -->
+      <div>
+        <h3 class="text-sm font-semibold text-[var(--nat-muted)] uppercase tracking-wide mb-3">
+          {copy.quickLinksLabel}
+        </h3>
+        <ul class="space-y-1.5">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex items-center min-h-[36px] text-sm text-[var(--nat-ink)] hover:text-[var(--nat-accent)] underline-offset-4 hover:underline leading-[1.6]"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Column 3: Call, WhatsApp & Social Placeholders -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-semibold text-[var(--nat-muted)] uppercase tracking-wide">
+          {copy.contactLabel}
+        </h3>
+        <div class="flex flex-wrap gap-2.5">
+          <a href={`tel:${site.phone_tel}`} class="nat-btn-secondary text-sm">
+            <Icon name="phone" size={17} />
+            <span>{site.phone_display}</span>
+          </a>
+          <a
+            href={`https://wa.me/${site.whatsapp_number}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nat-btn-whatsapp text-sm"
+          >
+            <Icon name="whatsapp" size={17} />
+            <span>{copy.whatsappLabel}</span>
+          </a>
+        </div>
+
+        <div class="pt-1 text-sm text-[var(--nat-muted)]">
+          {
+            hasAnyExternalLink ? (
+              <div class="flex flex-wrap gap-3">
+                {hasMaps && (
+                  <a
+                    href={site.maps_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-sm text-[var(--nat-accent)] hover:underline min-h-[36px]"
+                  >
+                    <Icon name="location" size={16} />
+                    <span>{copy.directionsLabel}</span>
+                  </a>
+                )}
+                {hasInstagram && (
+                  <a
+                    href={site.instagram_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-sm text-[var(--nat-accent)] hover:underline min-h-[36px]"
+                  >
+                    <span>Instagram</span>
+                  </a>
+                )}
+                {hasFacebook && (
+                  <a
+                    href={site.facebook_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-sm text-[var(--nat-accent)] hover:underline min-h-[36px]"
+                  >
+                    <span>Facebook</span>
+                  </a>
+                )}
+              </div>
+            ) : (
+              <p class="text-xs text-[var(--nat-muted)] leading-[1.6]">{copy.linksPendingNote}</p>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-5 border-t border-[var(--nat-border)] text-xs text-[var(--nat-muted)]">
+      <p>© {new Date().getFullYear()} {brandName}, Ravindrapuri, Varanasi.</p>
+    </div>
+  </div>
+</footer>

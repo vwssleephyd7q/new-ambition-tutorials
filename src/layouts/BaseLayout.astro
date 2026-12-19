@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import EnquiryHelper from '../components/EnquiryHelper.astro';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  altPath: string;
+}
+
+const { lang, title, description, altPath } = Astro.props;
+
+const baseOrigin = Astro.site ? Astro.site.toString() : Astro.url.origin;
+const currentPath = Astro.url.pathname;
+const canonicalUrl = new URL(currentPath, baseOrigin).toString();
+const enPath = lang === 'en' ? currentPath : altPath;
+const hiPath = lang === 'hi' ? currentPath : altPath;
+const enUrl = new URL(enPath, baseOrigin).toString();
+const hiUrl = new URL(hiPath, baseOrigin).toString();
+
+const siteDisplayName = lang === 'hi' ? site.institute_name_hi : site.institute_name;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: site.institute_name,
+  alternateName: site.institute_name_hi,
+  foundingDate: String(site.established),
+  telephone: site.phone_display,
+  url: baseOrigin,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'K-K, B27/35-5, Ravindrapuri Rd, next to Agrim Hospital, Ravindrapuri, Bhelupur',
+    addressLocality: 'Varanasi',
+    addressRegion: 'UP',
+    postalCode: '221005',
+    addressCountry: 'IN',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.7',
+    bestRating: '5',
+    reviewCount: '36',
+  },
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="hi" href={hiUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <!-- Open Graph for WhatsApp and social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteDisplayName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+    <meta property="og:locale:alternate" content={lang === 'hi' ? 'en_IN' : 'hi_IN'} />
+
+    <link rel="icon" type="image/png" href="/uploads/New-Ambition-tutorials-logo-1.png" />
+
+    <!-- Fonts: Plus Jakarta Sans + Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[var(--nat-bg)] text-[var(--nat-ink)]">
+    <Header lang={lang} altPath={altPath} currentPath={currentPath} />
+
+    <main id="main-content" class="flex-1 pb-20 sm:pb-0">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+    <FloatingActions lang={lang} />
+    <MobileActionBar lang={lang} />
+    <EnquiryHelper lang={lang} />
+
+    <script is:inline>
+      (function () {
+        document.addEventListener('click', function (event) {
+          var trigger = event.target && event.target.closest ? event.target.closest('[data-open-enquiry]') : null;
+          if (!trigger) return;
+          event.preventDefault();
+          var intent = trigger.getAttribute('data-enquiry-intent') || '';
+          var board = trigger.getAttribute('data-enquiry-board') || '';
+          if (typeof window.openEnquiryHelper === 'function') {
+            window.openEnquiryHelper({ intent: intent, board: board });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

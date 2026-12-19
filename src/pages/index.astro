@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeView from '../components/pages/HomeView.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  lang="en"
+  title={`${site.institute_name} | Ravindrapuri, Varanasi (Est. ${site.established})`}
+  description="Science and Maths coaching in Ravindrapuri, Varanasi for UP Board, CBSE (Class 9–12) and CUET / BHU Entrance. Check batch timings, tests, and book a free demo class."
+  altPath="/hi/"
+>
+  <HomeView lang="en" />
+</BaseLayout>

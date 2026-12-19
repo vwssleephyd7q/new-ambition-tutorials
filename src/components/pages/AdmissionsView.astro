@@ -1,0 +1,166 @@
+---
+import site from '../../data/site.json';
+import type { Lang } from '../../lib/i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isHi = lang === 'hi';
+
+const address = isHi ? site.address_hi : site.address_en;
+const hours = isHi ? site.hours_hi : site.hours_en;
+const hasMapsUrl = Boolean(site.maps_url && site.maps_url.trim().length > 0);
+
+const copy = isHi
+  ? {
+      pageTitle: 'एडमिशन और संपर्क',
+      pageSub: 'रवींद्रपुरी, वाराणसी सेंटर पर एडमिशन प्रक्रिया, जरूरी दस्तावेज और ऑफिस समय।',
+      stepsTitle: 'एडमिशन के 3 आसान स्टेप्स',
+      steps: [
+        { num: '01', title: 'कॉल, व्हाट्सएप या सेंटर विजिट', desc: 'छात्र की कक्षा और बोर्ड बताकर सही बैच की टाइमिंग जानें।' },
+        { num: '02', title: '2 दिन की फ्री डेमो क्लास', desc: 'बैच में बैठकर पढ़ाने का तरीका और नोट्स खुद देखें।' },
+        { num: '03', title: 'एडमिशन और टेस्ट शेड्यूल', desc: 'रवींद्रपुरी ऑफिस डेस्क पर फॉर्म जमा करें और टेस्ट शेड्यूल लें।' },
+      ],
+      docsTitle: 'एडमिशन के समय जरूरी दस्तावेज',
+      docs: [
+        'छात्र के 2 पासपोर्ट साइज फोटो',
+        'पिछली कक्षा की मार्कशीट या स्कूल आईडी की फोटोकॉपी',
+        'छात्र/पेरेंट का चालू मोबाइल नंबर (टेस्ट और अटेंडेंस अपडेट के लिए)',
+      ],
+      contactTitle: 'सेंटर का पता और संपर्क',
+      addressLabel: 'पता',
+      hoursLabel: 'ऑफिस और क्लास का समय',
+      callBtn: `कॉल करें (${site.phone_display})`,
+      waBtn: 'व्हाट्सएप पर मैसेज करें',
+      guideBtn: 'बैच और फीस चेक करें',
+      mapTitle: 'लोकेशन मैप (रवींद्रपुरी, भेलूपुर)',
+      mapPending: 'सटीक Google Maps लिंक/एम्बेड फाउंडर सत्यापन के बाद जोड़ा जाएगा (अग्रिम हॉस्पिटल के पास, रवींद्रपुरी रोड)।',
+      mapOpenBtn: 'Google Maps पर देखें',
+    }
+  : {
+      pageTitle: 'Admissions & Contact',
+      pageSub: 'Simple admission steps, required documents, Ravindrapuri landmark address, and office hours.',
+      stepsTitle: '3-Step Admission Process',
+      steps: [
+        { num: '01', title: 'Call, WhatsApp, or Visit', desc: 'Share the student’s class and board to check active batch timings.' },
+        { num: '02', title: 'Attend 2 Free Demo Classes', desc: 'Experience the classroom teaching and doubt support before enrolling.' },
+        { num: '03', title: 'Confirm Seat at the Desk', desc: 'Submit the form at our Ravindrapuri office and collect your test schedule.' },
+      ],
+      docsTitle: 'Required Documents Checklist',
+      docs: [
+        '2 passport-size photographs of the student',
+        'Photocopy of previous class marksheet or school ID card',
+        'Active parent/student mobile number for test & attendance updates',
+      ],
+      contactTitle: 'Centre Address & Office Hours',
+      addressLabel: 'Address',
+      hoursLabel: 'Hours',
+      callBtn: `Call ${site.phone_display}`,
+      waBtn: 'Message on WhatsApp',
+      guideBtn: 'Check Batch & Fees',
+      mapTitle: 'Location Map (Ravindrapuri, Bhelupur)',
+      mapPending: 'Exact Google Maps link/embed will be added after founder verification (next to Agrim Hospital, Ravindrapuri Rd).',
+      mapOpenBtn: 'Open in Google Maps',
+    };
+---
+
+<section class="border-b border-[var(--nat-border)] bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-2">
+    <h1 class="text-2xl sm:text-3xl font-bold text-[var(--nat-ink)]">{copy.pageTitle}</h1>
+    <p class="text-sm sm:text-base text-[var(--nat-muted)]">{copy.pageSub}</p>
+  </div>
+</section>
+
+<!-- Admission Steps -->
+<section class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-8">
+  <div class="space-y-4">
+    <h2 class="text-xl font-bold text-[var(--nat-ink)]">{copy.stepsTitle}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {
+        copy.steps.map((s) => (
+          <div class="p-5 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-2">
+            <span class="inline-block text-xs font-bold text-[var(--nat-accent)] bg-[var(--nat-accent-soft)] px-2.5 py-1 rounded-md">
+              {s.num}
+            </span>
+            <h3 class="font-bold text-base text-[var(--nat-ink)]">{s.title}</h3>
+            <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">{s.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Documents + Contact Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Checklist -->
+    <div class="p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-4">
+      <h2 class="text-xl font-bold text-[var(--nat-ink)]">{copy.docsTitle}</h2>
+      <ul class="space-y-2.5">
+        {
+          copy.docs.map((doc) => (
+            <li class="flex items-start gap-2.5 text-sm text-[var(--nat-ink)]">
+              <Icon name="check" size={19} class="text-[var(--nat-whatsapp)] mt-0.5" />
+              <span>{doc}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="pt-2">
+        <button type="button" data-open-enquiry data-enquiry-intent="batches" class="nat-btn-secondary text-sm">
+          <Icon name="book" size={18} class="text-[var(--nat-accent)]" />
+          <span>{copy.guideBtn}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contact Card -->
+    <div class="p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-4">
+      <h2 class="text-xl font-bold text-[var(--nat-ink)]">{copy.contactTitle}</h2>
+      <div class="space-y-2.5 text-sm text-[var(--nat-ink)]">
+        <p><span class="font-semibold text-[var(--nat-muted)]">{copy.addressLabel}:</span> {address}</p>
+        <p><span class="font-semibold text-[var(--nat-muted)]">{copy.hoursLabel}:</span> {hours}</p>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href={`tel:${site.phone_tel}`} class="nat-btn-primary text-sm">
+          <Icon name="phone" size={18} />
+          <span>{copy.callBtn}</span>
+        </a>
+        <a
+          href={`https://wa.me/${site.whatsapp_number}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nat-btn-whatsapp text-sm"
+        >
+          <Icon name="whatsapp" size={18} />
+          <span>{copy.waBtn}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Card -->
+  <div class="p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-3">
+    <div class="flex items-center gap-2">
+      <Icon name="location" size={20} class="text-[var(--nat-accent)]" />
+      <h2 class="text-lg font-bold text-[var(--nat-ink)]">{copy.mapTitle}</h2>
+    </div>
+    {
+      hasMapsUrl ? (
+        <div class="space-y-3">
+          <p class="text-sm text-[var(--nat-muted)]">{address}</p>
+          <a href={site.maps_url} target="_blank" rel="noopener noreferrer" class="nat-btn-secondary text-sm">
+            <Icon name="directions" size={18} />
+            <span>{copy.mapOpenBtn}</span>
+          </a>
+        </div>
+      ) : (
+        <div class="p-5 rounded-xl bg-[var(--nat-bg)] border border-dashed border-[var(--nat-border)] text-sm text-[var(--nat-muted)]">
+          {copy.mapPending}
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CourseDetailView from '../../../components/pages/CourseDetailView.astro';
+import site from '../../../data/site.json';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  return courses.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+const { course } = Astro.props;
+---
+
+<BaseLayout
+  lang="hi"
+  title={`${course.data.title_hi} कोचिंग वाराणसी | ${site.institute_name_hi}`}
+  description={`रवींद्रपुरी, वाराणसी में ${course.data.title_hi} (${course.data.subjects_hi}) बैच। ${course.data.timings_hi}। ${course.data.tests_hi}।`}
+  altPath={`/courses/${course.slug}`}
+>
+  <CourseDetailView lang="hi" course={course} />
+</BaseLayout>

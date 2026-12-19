@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CourseDetailView from '../../components/pages/CourseDetailView.astro';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  return courses.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+const { course } = Astro.props;
+---
+
+<BaseLayout
+  lang="en"
+  title={`${course.data.title_en} Coaching in Varanasi | ${site.institute_name}`}
+  description={`${course.data.title_en} (${course.data.subjects_en}) at New Ambition Tutorials, Ravindrapuri, Varanasi. ${course.data.timings_en}. ${course.data.tests_en}.`}
+  altPath={`/hi/courses/${course.slug}`}
+>
+  <CourseDetailView lang="en" course={course} />
+</BaseLayout>

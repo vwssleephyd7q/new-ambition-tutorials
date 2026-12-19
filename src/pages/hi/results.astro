@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResultsView from '../../components/pages/ResultsView.astro';
+import site from '../../data/site.json';
+---
+
+<BaseLayout
+  lang="hi"
+  title={`रिजल्ट और फोटो गैलरी | ${site.institute_name_hi}`}
+  description="न्यू एम्बिशन ट्यूटोरियल्स, रवींद्रपुरी, वाराणसी के छात्रों के बोर्ड रिजल्ट, CUET / BHU सिलेक्शन और क्लासरूम गैलरी।"
+  altPath="/results"
+>
+  <ResultsView lang="hi" />
+</BaseLayout>

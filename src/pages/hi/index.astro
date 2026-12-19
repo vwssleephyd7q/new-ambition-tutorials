@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeView from '../../components/pages/HomeView.astro';
+import site from '../../data/site.json';
+---
+
+<BaseLayout
+  lang="hi"
+  title={`${site.institute_name_hi} | रवींद्रपुरी, वाराणसी (स्थापना ${site.established})`}
+  description="रवींद्रपुरी, वाराणसी में UP Board, CBSE (कक्षा 9–12) और CUET / BHU एंट्रेंस के लिए Physics, Chemistry, Maths और Biology की कोचिंग। बैच टाइमिंग और डेमो क्लास देखें।"
+  altPath="/"
+>
+  <HomeView lang="hi" />
+</BaseLayout>

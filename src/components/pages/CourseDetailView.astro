@@ -1,0 +1,165 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import site from '../../data/site.json';
+import { renderSimpleMarkdown } from '../../lib/markdown';
+import type { Lang } from '../../lib/i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+  course: CollectionEntry<'courses'>;
+}
+
+const { lang, course } = Astro.props;
+const isHi = lang === 'hi';
+
+const backHref = isHi ? '/hi/courses' : '/courses';
+const admissionsHref = isHi ? '/hi/admissions' : '/admissions';
+
+const title = isHi ? course.data.title_hi : course.data.title_en;
+const subjects = isHi ? course.data.subjects_hi : course.data.subjects_en;
+const medium = isHi ? course.data.medium_hi : course.data.medium_en;
+const timings = isHi ? course.data.timings_hi : course.data.timings_en;
+const fee = isHi ? course.data.fee_hi : course.data.fee_en;
+const tests = isHi ? course.data.tests_hi : course.data.tests_en;
+const demo = isHi ? course.data.demo_info_hi : course.data.demo_info_en;
+const summary = isHi ? course.data.summary_hi : course.data.summary_en;
+const bodyHtml = renderSimpleMarkdown(isHi ? course.data.body_hi : course.data.body_en);
+
+const waMessage = isHi
+  ? `नमस्ते न्यू एम्बिशन ट्यूटोरियल्स, मुझे "${title}" बैच की टाइमिंग, फीस और डेमो क्लास की जानकारी चाहिए।`
+  : `Hello New Ambition Tutorials, I would like batch timing, fee, and demo class details for "${title}".`;
+const waUrl = `https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(waMessage)}`;
+
+const address = isHi ? site.address_hi : site.address_en;
+
+const copy = isHi
+  ? {
+      back: 'सभी कोर्स और बैच पर वापस जाएं',
+      subjects: 'विषय',
+      medium: 'माध्यम',
+      timings: 'बैच टाइमिंग',
+      fee: 'फीस',
+      tests: 'टेस्ट शेड्यूल',
+      demo: 'डेमो क्लास',
+      centre: 'सेंटर का पता',
+      waBtn: 'व्हाट्सएप पर इस बैच की जानकारी लें',
+      callBtn: `कॉल करें (${site.phone_display})`,
+      guideBtn: 'क्विक एडमिशन गाइड',
+      admissionsBtn: 'एडमिशन प्रक्रिया देखें',
+    }
+  : {
+      back: 'Back to all courses & fees',
+      subjects: 'Subjects Covered',
+      medium: 'Teaching Medium',
+      timings: 'Batch Timings',
+      fee: 'Fee Plan',
+      tests: 'Test Schedule',
+      demo: 'Demo Class',
+      centre: 'Centre Address',
+      waBtn: 'Enquire on WhatsApp',
+      callBtn: `Call ${site.phone_display}`,
+      guideBtn: 'Open Quick Guide',
+      admissionsBtn: 'View Admission Steps',
+    };
+---
+
+<section class="border-b border-[var(--nat-border)] bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-4">
+    <a href={backHref} class="nat-btn-secondary text-sm">
+      <Icon name="arrow-back" size={17} />
+      <span>{copy.back}</span>
+    </a>
+
+    <div class="max-w-3xl space-y-3 pt-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="nat-badge px-2.5 py-1 rounded-md bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] text-xs font-semibold">
+          {course.data.board}
+        </span>
+        <span class="nat-badge px-2.5 py-1 rounded-md bg-[var(--nat-surface-alt)] text-[var(--nat-ink)] text-xs font-medium">
+          {course.data.target_class}
+        </span>
+        <span class="nat-badge px-2.5 py-1 rounded-full bg-[#e8f5ee] text-[#146c43] text-xs font-semibold">
+          {course.data.batch_status}
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--nat-ink)] leading-[1.35]">
+        {title}
+      </h1>
+      <p class="text-base sm:text-lg text-[var(--nat-muted)] leading-[1.65]">
+        {summary}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Left: Syllabus & Details -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-3">
+        <div class="text-sm sm:text-base" set:html={bodyHtml} />
+      </div>
+    </div>
+
+    <!-- Right: Structured Batch Fact Sheet & CTAs -->
+    <aside class="lg:col-span-5 space-y-4">
+      <div class="p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-sm space-y-4">
+        <dl class="space-y-3 text-sm">
+          <div class="pb-2.5 border-b border-[var(--nat-border)]">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--nat-muted)]">{copy.subjects}</dt>
+            <dd class="font-semibold text-[var(--nat-ink)] mt-0.5">{subjects}</dd>
+          </div>
+          <div class="pb-2.5 border-b border-[var(--nat-border)]">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--nat-muted)]">{copy.medium}</dt>
+            <dd class="text-[var(--nat-ink)] mt-0.5">{medium}</dd>
+          </div>
+          <div class="pb-2.5 border-b border-[var(--nat-border)]">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--nat-muted)]">{copy.timings}</dt>
+            <dd class="text-[var(--nat-ink)] mt-0.5">{timings}</dd>
+          </div>
+          <div class="pb-2.5 border-b border-[var(--nat-border)]">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--nat-muted)]">{copy.fee}</dt>
+            <dd class="text-[var(--nat-ink)] mt-0.5">{fee}</dd>
+          </div>
+          <div class="pb-2.5 border-b border-[var(--nat-border)]">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--nat-muted)]">{copy.tests}</dt>
+            <dd class="text-[var(--nat-ink)] mt-0.5">{tests}</dd>
+          </div>
+          {demo && (
+            <div class="pb-2.5 border-b border-[var(--nat-border)]">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--nat-muted)]">{copy.demo}</dt>
+              <dd class="text-[var(--nat-ink)] mt-0.5">{demo}</dd>
+            </div>
+          )}
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--nat-muted)]">{copy.centre}</dt>
+            <dd class="text-[var(--nat-ink)] mt-0.5">{address}</dd>
+          </div>
+        </dl>
+
+        <div class="pt-2 flex flex-col gap-2.5">
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp w-full text-sm">
+            <Icon name="whatsapp" size={18} />
+            <span>{copy.waBtn}</span>
+          </a>
+          <a href={`tel:${site.phone_tel}`} class="nat-btn-secondary w-full text-sm">
+            <Icon name="phone" size={18} class="text-[var(--nat-accent)]" />
+            <span>{copy.callBtn}</span>
+          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-open-enquiry data-enquiry-intent="batches" class="nat-btn-secondary text-xs">
+              <Icon name="book" size={16} class="text-[var(--nat-accent)]" />
+              <span>{copy.guideBtn}</span>
+            </button>
+            <a href={admissionsHref} class="nat-btn-secondary text-xs">
+              <Icon name="how-to-reg" size={16} class="text-[var(--nat-accent)]" />
+              <span>{copy.admissionsBtn}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

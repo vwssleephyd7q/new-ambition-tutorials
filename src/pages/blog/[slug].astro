@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPostView from '../../components/pages/BlogPostView.astro';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<BaseLayout
+  lang="en"
+  title={`${post.data.title_en} | ${site.institute_name}`}
+  description={post.data.summary_en}
+  altPath={`/hi/blog/${post.slug}`}
+>
+  <BlogPostView lang="en" post={post} />
+</BaseLayout>

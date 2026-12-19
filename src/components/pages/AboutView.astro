@@ -1,0 +1,153 @@
+---
+import { getCollection } from 'astro:content';
+import site from '../../data/site.json';
+import type { Lang } from '../../lib/i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isHi = lang === 'hi';
+
+const teachers = (await getCollection('teachers')).sort((a, b) => a.data.order - b.data.order);
+
+const copy = isHi
+  ? {
+      pageTitle: 'हमारे बारे में और टीचर्स',
+      pageSub: `स्थापना ${site.established} · रवींद्रपुरी, भेलूपुर, वाराणसी में बोर्ड और एंट्रेंस की सीधी, भरोसेमंद पढ़ाई।`,
+      storyTitle: 'हमारी शुरुआत (2007 से)',
+      storyParagraphs: [
+        'न्यू एम्बिशन ट्यूटोरियल्स की शुरुआत 2007 में रवींद्रपुरी, वाराणसी में एक साफ लक्ष्य के साथ हुई: कक्षा 9 से 12 के छात्रों को Physics, Chemistry, Maths और Biology बिना भीड़भाड़ वाले छोटे बैच में सिखाना।',
+        'हम बड़े दावों के बजाय नियमित क्लास, साफ नोट्स, हर 15 दिन में लिखित टेस्ट और पेरेंट्स के साथ सीधी बातचीत पर काम करते हैं।',
+      ],
+      methodTitle: 'पढ़ाने का तरीका',
+      methodSteps: [
+        { icon: 'lightbulb', title: '1. कॉन्सेप्ट की समझ', desc: 'NCERT और बोर्ड सिलेबस के हर टॉपिक को बुनियाद से समझाना।' },
+        { icon: 'forum', title: '2. डाउट क्लियरिंग', desc: 'क्लास के बाद और बुधवार को रात 8:30 बजे तक सवाल हल कराना।' },
+        { icon: 'assignment', title: '3. नियमित टेस्ट', desc: 'हर 15 दिन में चैप्टर टेस्ट, कॉपी जांच और पेरेंट्स अपडेट।' },
+      ],
+      teachersTitle: 'हमारे टीचर्स',
+      teachersSub: 'अनुभवी फैकल्टी जो हर छात्र की पढ़ाई और कॉपी पर ध्यान देते हैं।',
+      qualificationLabel: 'योग्यता',
+      experienceLabel: 'अनुभव',
+      placeholderBadge: 'सत्यापन बाकी (TODO)',
+    }
+  : {
+      pageTitle: 'About Us & Faculty',
+      pageSub: `Established ${site.established} · Direct, disciplined Science & Maths coaching in Ravindrapuri, Varanasi.`,
+      storyTitle: 'Our Story Since 2007',
+      storyParagraphs: [
+        'New Ambition Tutorials started in 2007 in Ravindrapuri, Varanasi with a simple focus: teaching Physics, Chemistry, Maths, and Biology to Class 9–12 students in small, attentive batches.',
+        'Instead of crowded classrooms, we focus on clear NCERT concepts, handwritten practice, regular fortnightly tests, and honest feedback to parents.',
+      ],
+      methodTitle: 'Teaching Methodology',
+      methodSteps: [
+        { icon: 'lightbulb', title: '1. Concept Clarity', desc: 'Step-by-step explanation grounded in NCERT and board requirements.' },
+        { icon: 'forum', title: '2. Doubt Clearing', desc: 'Individual doubt support after class and on extended Wednesday sessions.' },
+        { icon: 'assignment', title: '3. Regular Testing', desc: 'Fortnightly written & MCQ tests with checked answer sheets.' },
+      ],
+      teachersTitle: 'Meet Our Teachers',
+      teachersSub: 'Dedicated subject teachers who know every student in their batch.',
+      qualificationLabel: 'Qualification',
+      experienceLabel: 'Experience',
+      placeholderBadge: 'Verify details with founder',
+    };
+---
+
+<section class="border-b border-[var(--nat-border)] bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-2">
+    <h1 class="text-2xl sm:text-3xl font-bold text-[var(--nat-ink)]">{copy.pageTitle}</h1>
+    <p class="text-sm sm:text-base text-[var(--nat-muted)]">{copy.pageSub}</p>
+  </div>
+</section>
+
+<!-- Story & Methodology -->
+<section class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-8">
+  <div class="p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-3 max-w-4xl">
+    <h2 class="text-xl font-bold text-[var(--nat-ink)]">{copy.storyTitle}</h2>
+    {copy.storyParagraphs.map((p) => <p class="text-sm sm:text-base text-[var(--nat-muted)] leading-[1.7]">{p}</p>)}
+  </div>
+
+  <div class="space-y-4">
+    <h2 class="text-xl font-bold text-[var(--nat-ink)]">{copy.methodTitle}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {
+        copy.methodSteps.map((step) => (
+          <div class="p-5 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-2">
+            <Icon name={step.icon} size={24} class="text-[var(--nat-accent)]" />
+            <h3 class="font-bold text-base text-[var(--nat-ink)]">{step.title}</h3>
+            <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">{step.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Faculty Cards -->
+<section class="border-t border-[var(--nat-border)] bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+    <div>
+      <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.teachersTitle}</h2>
+      <p class="text-sm text-[var(--nat-muted)] mt-1">{copy.teachersSub}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {
+        teachers.map((t) => {
+          const isTodo = t.body?.includes('TODO');
+          const name = isHi ? t.data.name_hi : t.data.name_en;
+          const subject = isHi ? t.data.subject_hi : t.data.subject_en;
+          const qual = isHi ? t.data.qualification_hi : t.data.qualification_en;
+          const exp = isHi ? t.data.experience_hi : t.data.experience_en;
+          const bio = isHi ? t.data.bio_hi : t.data.bio_en;
+
+          return (
+            <article class="p-5 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                {t.data.photo ? (
+                  <img
+                    src={t.data.photo}
+                    alt={name}
+                    loading="lazy"
+                    class="w-full h-48 object-cover rounded-xl border border-[var(--nat-border)]"
+                  />
+                ) : (
+                  <div class="w-12 h-12 rounded-xl bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] flex items-center justify-center">
+                    <Icon name="person" size={24} />
+                  </div>
+                )}
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-lg font-bold text-[var(--nat-ink)]">{name}</h3>
+                  {isTodo && (
+                    <span class="nat-badge px-2 py-0.5 rounded bg-[var(--nat-surface)] border border-[var(--nat-border)] text-[var(--nat-muted)] text-[11px]">
+                      {copy.placeholderBadge}
+                    </span>
+                  )}
+                </div>
+                <p class="text-sm font-semibold text-[var(--nat-accent)]">{subject}</p>
+                <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">{bio}</p>
+              </div>
+
+              <dl class="pt-3 border-t border-[var(--nat-border)] space-y-1 text-xs text-[var(--nat-ink)]">
+                {qual && (
+                  <div>
+                    <dt class="inline font-semibold text-[var(--nat-muted)]">{copy.qualificationLabel}: </dt>
+                    <dd class="inline">{qual}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt class="inline font-semibold text-[var(--nat-muted)]">{copy.experienceLabel}: </dt>
+                  <dd class="inline">{exp}</dd>
+                </div>
+              </dl>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

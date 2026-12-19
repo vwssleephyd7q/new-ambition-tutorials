@@ -1,0 +1,73 @@
+---
+import site from '../data/site.json';
+import type { Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isHi = lang === 'hi';
+
+const defaultWaMsg = isHi
+  ? 'नमस्ते न्यू एम्बिशन ट्यूटोरियल्स, मुझे बैच टाइमिंग और डेमो क्लास की जानकारी चाहिए।'
+  : 'Hello New Ambition Tutorials, I would like details on batch timings and demo classes.';
+
+const waHref = `https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(defaultWaMsg)}`;
+const waLabel = isHi ? 'व्हाट्सएप पर बात करें' : 'Chat on WhatsApp';
+const topLabel = isHi ? 'ऊपर जाएं' : 'Scroll to top';
+---
+
+<div
+  class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[250] flex flex-col items-end gap-2.5 pointer-events-none"
+  aria-label={isHi ? 'त्वरित विकल्प' : 'Floating quick actions'}
+>
+  <!-- Smart Scroll-to-Top (appears after ~350px scroll) -->
+  <button
+    type="button"
+    id="nat-scroll-top"
+    aria-label={topLabel}
+    title={topLabel}
+    class="w-11 h-11 rounded-full bg-[var(--nat-surface)] text-[var(--nat-ink)] border border-[var(--nat-border)] shadow-md flex items-center justify-center hover:bg-[var(--nat-surface-alt)] transition-all duration-200 opacity-0 translate-y-2 pointer-events-none cursor-pointer"
+  >
+    <Icon name="chevron-up" size={20} />
+  </button>
+
+  <!-- Floating WhatsApp Corner Button (desktop/tablet; mobile already has MobileActionBar) -->
+  <a
+    href={waHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={waLabel}
+    title={waLabel}
+    class="hidden sm:flex w-12 h-12 rounded-full bg-[var(--nat-whatsapp)] text-white shadow-lg items-center justify-center hover:bg-[var(--nat-whatsapp-hover)] transition-transform duration-150 hover:scale-105 pointer-events-auto"
+  >
+    <Icon name="whatsapp" size={24} />
+  </a>
+</div>
+
+<script is:inline>
+  (function () {
+    var topBtn = document.getElementById('nat-scroll-top');
+    if (!topBtn) return;
+
+    function toggleTopBtn() {
+      var show = window.scrollY > 350;
+      if (show) {
+        topBtn.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        topBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      } else {
+        topBtn.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        topBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      }
+    }
+
+    window.addEventListener('scroll', toggleTopBtn, { passive: true });
+    toggleTopBtn();
+
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>

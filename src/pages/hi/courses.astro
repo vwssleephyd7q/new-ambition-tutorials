@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoursesView from '../../components/pages/CoursesView.astro';
+import site from '../../data/site.json';
+---
+
+<BaseLayout
+  lang="hi"
+  title={`कोर्स, फीस और टेस्ट शेड्यूल | ${site.institute_name_hi}`}
+  description="UP Board, CBSE और CUET / BHU एंट्रेंस बैच की टाइमिंग, फीस, सिलेबस और हर 15 दिन के टेस्ट शेड्यूल की पूरी जानकारी।"
+  altPath="/courses"
+>
+  <CoursesView lang="hi" />
+</BaseLayout>

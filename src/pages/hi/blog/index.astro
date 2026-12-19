@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogListView from '../../../components/pages/BlogListView.astro';
+import site from '../../../data/site.json';
+---
+
+<BaseLayout
+  lang="hi"
+  title={`ब्लॉग और नोटिस बोर्ड | ${site.institute_name_hi}`}
+  description="रवींद्रपुरी सेंटर के ताजा बैच व टेस्ट नोटिस और CBSE, UP Board व CUET की तैयारी के लिए उपयोगी लेख।"
+  altPath="/blog"
+>
+  <BlogListView lang="hi" />
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import site from '../data/site.json';
+import { UI_COPY, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = UI_COPY[lang];
+---
+
+<div
+  class="sm:hidden fixed bottom-0 left-0 right-0 z-[250] bg-[var(--nat-surface)] border-t border-[var(--nat-border)] px-3 py-2 shadow-lg"
+  role="region"
+  aria-label={lang === 'hi' ? 'त्वरित संपर्क बार' : 'Quick contact bar'}
+>
+  <div class="grid grid-cols-3 gap-2 max-w-md mx-auto">
+    <a
+      href={`tel:${site.phone_tel}`}
+      class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 py-2 rounded-lg border border-[var(--nat-border)] bg-[var(--nat-surface)] text-xs font-semibold text-[var(--nat-ink)] no-underline active:bg-[var(--nat-surface-alt)]"
+    >
+      <Icon name="phone" size={17} class="text-[var(--nat-accent)]" />
+      <span>{copy.callLabel}</span>
+    </a>
+
+    <button
+      type="button"
+      data-open-enquiry
+      class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 py-2 rounded-lg bg-[var(--nat-accent)] text-xs font-semibold text-white cursor-pointer active:bg-[var(--nat-accent-hover)]"
+    >
+      <Icon name="book" size={17} />
+      <span>{copy.quickGuideLabel}</span>
+    </button>
+
+    <a
+      href={`https://wa.me/${site.whatsapp_number}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 py-2 rounded-lg bg-[var(--nat-whatsapp)] text-xs font-semibold text-white no-underline active:bg-[var(--nat-whatsapp-hover)]"
+    >
+      <Icon name="whatsapp" size={17} />
+      <span>{copy.whatsappLabel}</span>
+    </a>
+  </div>
+</div>

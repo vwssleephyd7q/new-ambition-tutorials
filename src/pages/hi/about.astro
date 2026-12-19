@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutView from '../../components/pages/AboutView.astro';
+import site from '../../data/site.json';
+---
+
+<BaseLayout
+  lang="hi"
+  title={`हमारे बारे में और टीचर्स | ${site.institute_name_hi}`}
+  description="2007 से रवींद्रपुरी, वाराणसी में साइंस और मैथ्स की पढ़ाई। मनीष सर (Chemistry), अजय सर और हमारी फैकल्टी के बारे में जानें।"
+  altPath="/about"
+>
+  <AboutView lang="hi" />
+</BaseLayout>

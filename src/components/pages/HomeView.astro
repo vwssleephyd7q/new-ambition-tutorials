@@ -1,0 +1,571 @@
+---
+import { getCollection } from 'astro:content';
+import site from '../../data/site.json';
+import type { Lang } from '../../lib/i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isHi = lang === 'hi';
+
+const courses = (await getCollection('courses'))
+  .filter((c) => c.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+
+const notices = (await getCollection('notices'))
+  .filter((n) => n.data.active)
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.published_at.getTime() - a.data.published_at.getTime());
+
+const topNotice = notices[0];
+
+const results = (await getCollection('results'))
+  .filter((r) => r.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const brandName = isHi ? site.institute_name_hi : site.institute_name;
+const address = isHi ? site.address_hi : site.address_en;
+const hours = isHi ? site.hours_hi : site.hours_en;
+const hasMapsUrl = Boolean(site.maps_url && site.maps_url.trim().length > 0);
+
+const prefix = isHi ? '/hi' : '';
+const coursesHref = `${prefix}/courses`;
+const resultsHref = `${prefix}/results`;
+const admissionsHref = `${prefix}/admissions`;
+const blogHref = `${prefix}/blog`;
+
+// <!-- TODO: replace with exact verbatim Google reviews -->
+const googleReviews = isHi
+  ? [
+      {
+        initial: 'S',
+        avatarBg: 'bg-blue-600',
+        author: 'सौरभ मिश्रा',
+        date: '1 महीने पहले',
+        rating: 5,
+        text: 'मनीष सर Chemistry के रिएक्शन और न्यूमेरिकल्स बहुत साफ तरीके से समझाते हैं। हर 15 दिन के टेस्ट से बोर्ड की तैयारी समय पर पूरी हो गई।',
+      },
+      {
+        initial: 'A',
+        avatarBg: 'bg-emerald-600',
+        author: 'अंजलि सिंह',
+        date: '2 महीने पहले',
+        rating: 5,
+        text: 'बैच छोटे हैं और टीचर्स हर बच्चे की कॉपी और टेस्ट पर ध्यान देते हैं। पेरेंट्स को समय-समय पर टेस्ट के नंबर पता चलते रहते हैं।',
+      },
+      {
+        initial: 'R',
+        avatarBg: 'bg-amber-600',
+        author: 'रोहित यादव',
+        date: '3 महीने पहले',
+        rating: 4,
+        text: 'NCERT रिवीजन और बुधवार के डाउट सेशन से फिजिक्स और केमिस्ट्री के सवाल हल करने की स्पीड काफी बेहतर हुई।',
+      },
+    ]
+  : [
+      {
+        initial: 'S',
+        avatarBg: 'bg-blue-600',
+        author: 'Saurabh Mishra',
+        date: '1 month ago',
+        rating: 5,
+        text: 'Manish Sir explains Organic Chemistry reactions and numericals very clearly. Fortnightly tests kept my board preparation on track.',
+      },
+      {
+        initial: 'A',
+        avatarBg: 'bg-emerald-600',
+        author: 'Anjali Singh',
+        date: '2 months ago',
+        rating: 5,
+        text: 'Small batch sizes and regular notebook checks. Teachers keep parents updated on attendance and test marks.',
+      },
+      {
+        initial: 'R',
+        avatarBg: 'bg-amber-600',
+        author: 'Rohit Yadav',
+        date: '3 months ago',
+        rating: 4,
+        text: 'NCERT revision and Wednesday doubt sessions improved my accuracy and speed for objective CUET questions.',
+      },
+    ];
+
+const copy = isHi
+  ? {
+      heroTitle: brandName,
+      heroSubtitle:
+        'रवींद्रपुरी, वाराणसी में कक्षा 9–12 (UP Board, CBSE) और CUET / BHU एंट्रेंस के लिए Physics, Chemistry, Maths और Biology के छोटे, फोकस्ड बैच।',
+      ctaGuide: 'बैच और फीस देखें',
+      ctaCall: `कॉल करें (${site.phone_display})`,
+      trustItems: [
+        { stat: '18+ साल', sub: '2007 से संचालित' },
+        { stat: '4.7★ Google रेटिंग', sub: 'छात्रों और अभिभावकों की राय' },
+        { stat: 'UP Board, CBSE और CUET', sub: 'कक्षा 9–12 और BHU एंट्रेंस' },
+        { stat: 'छोटे बैच', sub: 'हर छात्र पर व्यक्तिगत ध्यान' },
+      ],
+      noticeBadge: 'ताजा नोटिस',
+      noticeAll: 'सभी नोटिस',
+      coursesHeading: 'प्रमुख बैच और कोर्स',
+      coursesSub: 'तय समय, छोटा बैच और हर 15 दिन में चैप्टर टेस्ट।',
+      coursesAll: 'सभी कोर्स और फीस देखें',
+      courseDetailsLink: 'पूरा सिलेबस और विवरण देखें',
+      timingsLabel: 'टाइमिंग',
+      testsLabel: 'टेस्ट',
+      resultsHeading: 'छात्रों के रिजल्ट',
+      resultsSub: 'बोर्ड परीक्षा और CUET / BHU एंट्रेंस के हाल के परिणाम।',
+      resultsAll: 'सभी रिजल्ट और गैलरी देखें',
+      placeholderBadge: 'सत्यापन बाकी (TODO)',
+      reviewsTitle: '4.7★ Google रेटिंग',
+      reviewsSub: 'छात्रों और अभिभावकों की राय',
+      reviewsPlaceholderNote: 'सैंपल रिव्यू (फाउंडर से सटीक Google रिव्यू सत्यापित करें)',
+      reviewsMapBtn: 'Google Maps पर देखें',
+      methodHeading: 'पढ़ाने का हमारा 3-स्टेप तरीका',
+      methodSub: 'सीधा और नियमित अभ्यास—बिना किसी दिखावे के।',
+      methodSteps: [
+        {
+          num: '01',
+          icon: 'lightbulb',
+          title: 'कॉन्सेप्ट और NCERT की समझ',
+          desc: 'हर टॉपिक को बोर्ड और एंट्रेंस दोनों के हिसाब से आसान भाषा में समझाया जाता है।',
+        },
+        {
+          num: '02',
+          icon: 'forum',
+          title: 'डाउट क्लियरिंग और न्यूमेरिकल प्रैक्टिस',
+          desc: 'क्लास के बाद और बुधवार को रात 8:30 बजे तक अलग से डाउट और सवाल हल कराए जाते हैं।',
+        },
+        {
+          num: '03',
+          icon: 'assignment',
+          title: 'नियमित चैप्टर टेस्ट और कॉपी जांच',
+          desc: 'हर 15 दिन में लिखित/MCQ टेस्ट होता है और नंबर पेरेंट्स के साथ साझा किए जाते हैं।',
+        },
+      ],
+      visitHeading: 'रवींद्रपुरी सेंटर पर आएं या डेमो क्लास बुक करें',
+      visitSub: 'एडमिशन से पहले 2 दिन की फ्री डेमो क्लास लेकर पढ़ाई का तरीका खुद देखें।',
+      visitAddressLabel: 'पता',
+      visitHoursLabel: 'समय',
+      visitWa: 'व्हाट्सएप पर बात करें',
+      visitAdmissions: 'एडमिशन की जानकारी',
+    }
+  : {
+      heroTitle: brandName,
+      heroSubtitle:
+        'Focused offline batches in Physics, Chemistry, Maths, and Biology for Class 9–12 (UP Board & CBSE) and CUET / BHU Entrance in Ravindrapuri, Varanasi.',
+      ctaGuide: 'Find Your Batch & Fees',
+      ctaCall: `Call ${site.phone_display}`,
+      trustItems: [
+        { stat: '18+ Years', sub: 'Teaching Since 2007' },
+        { stat: '4.7★ on Google', sub: 'Reviewed by Students & Parents' },
+        { stat: 'UP Board, CBSE & CUET', sub: 'Class 9–12 & BHU Entrance' },
+        { stat: 'Small Focused Batches', sub: 'Individual notebook & doubt checks' },
+      ],
+      noticeBadge: 'Notice',
+      noticeAll: 'All notices',
+      coursesHeading: 'Courses & Active Batches',
+      coursesSub: 'Fixed evening timings, small batches, and regular chapter tests.',
+      coursesAll: 'View all courses & fees',
+      courseDetailsLink: 'View syllabus & full details',
+      timingsLabel: 'Timings',
+      testsLabel: 'Tests',
+      resultsHeading: 'Recent Student Results',
+      resultsSub: 'Board exam scores and CUET / BHU Entrance selections.',
+      resultsAll: 'View results & gallery',
+      placeholderBadge: 'Sample / Verify with founder',
+      reviewsTitle: '4.7★ on Google',
+      reviewsSub: 'Reviewed by Students & Parents',
+      reviewsPlaceholderNote: 'Sample reviews — replace with exact verbatim Google reviews',
+      reviewsMapBtn: 'View on Google Maps',
+      methodHeading: 'How We Teach: 3-Step Method',
+      methodSub: 'Plain, consistent study habits that build exam confidence.',
+      methodSteps: [
+        {
+          num: '01',
+          icon: 'lightbulb',
+          title: 'Concept & NCERT Foundation',
+          desc: 'Every chapter starts from fundamentals, covering NCERT lines, derivations, and board patterns.',
+        },
+        {
+          num: '02',
+          icon: 'forum',
+          title: 'Doubt Clearing & Numericals',
+          desc: 'Dedicated doubt time after class and extended Wednesday sessions until 8:30 PM.',
+        },
+        {
+          num: '03',
+          icon: 'assignment',
+          title: 'Regular Chapter Tests',
+          desc: 'Fortnightly written and MCQ tests with checked answer sheets and parent updates.',
+        },
+      ],
+      visitHeading: 'Visit Our Ravindrapuri Centre or Book a Demo',
+      visitSub: 'Attend 2 free demo classes before enrolling so you can check the batch pace yourself.',
+      visitAddressLabel: 'Address',
+      visitHoursLabel: 'Hours',
+      visitWa: 'Message on WhatsApp',
+      visitAdmissions: 'Admissions & Contact',
+    };
+---
+
+<!-- 1. Full-Width Deep Navy Hero Band -->
+<section class="bg-[#162D4A] text-white">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.25]">
+          {copy.heroTitle}
+        </h1>
+        <p class="text-base sm:text-lg text-slate-200 leading-[1.65] max-w-2xl">
+          {copy.heroSubtitle}
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button
+            type="button"
+            data-open-enquiry
+            data-enquiry-intent="batches"
+            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white text-[#162D4A] font-bold text-sm sm:text-base hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            <Icon name="book" size={19} />
+            <span>{copy.ctaGuide}</span>
+          </button>
+          <a
+            href={`tel:${site.phone_tel}`}
+            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-sm sm:text-base hover:bg-white/20 transition-colors no-underline"
+          >
+            <Icon name="phone" size={19} />
+            <span>{copy.ctaCall}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex lg:col-span-4 justify-end">
+        <img
+          src="/uploads/New-Ambition-tutorials-logo-1.png"
+          alt={brandName}
+          class="h-40 xl:h-44 w-auto object-contain"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Crisp White Trust Strip (Typographic Stat Blocks) -->
+<section class="bg-[var(--nat-surface)] border-b border-[var(--nat-border)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-6 sm:py-7">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-5 lg:gap-8">
+      {
+        copy.trustItems.map((item) => (
+          <div class="border-t-2 border-[var(--nat-accent)] pt-3 space-y-0.5">
+            <p class="font-bold text-sm sm:text-base text-[var(--nat-ink)] leading-[1.4]">{item.stat}</p>
+            <p class="text-xs sm:text-sm text-[var(--nat-muted)] leading-[1.45]">{item.sub}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 3. Soft Warm Cream Notice & Featured Courses Band -->
+<section class="bg-[var(--nat-bg)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-8">
+    {
+      topNotice && (
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--nat-surface)] border border-[var(--nat-border)] border-l-4 border-l-[var(--nat-accent)] shadow-sm">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <Icon name="notice" size={19} class="text-[var(--nat-accent)] mt-0.5" />
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="nat-badge px-2 py-0.5 rounded bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] text-[11px] font-semibold">
+                  {copy.noticeBadge}
+                </span>
+                <p class="font-bold text-sm text-[var(--nat-ink)]">
+                  {isHi ? topNotice.data.title_hi : topNotice.data.title_en}
+                </p>
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--nat-muted)] mt-0.5 line-clamp-2">
+                {isHi ? topNotice.data.summary_hi : topNotice.data.summary_en}
+              </p>
+            </div>
+          </div>
+          <a href={blogHref} class="nat-btn-secondary text-xs shrink-0">
+            <span>{copy.noticeAll}</span>
+            <Icon name="arrow" size={15} />
+          </a>
+        </div>
+      )
+    }
+
+    <div class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.coursesHeading}</h2>
+          <p class="text-sm text-[var(--nat-muted)] mt-1">{copy.coursesSub}</p>
+        </div>
+        <a href={coursesHref} class="nat-btn-secondary text-sm shrink-0">
+          <span>{copy.coursesAll}</span>
+          <Icon name="arrow" size={17} />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {
+          courses.map((course) => {
+            const courseUrl = `${coursesHref}/${course.slug}`;
+            return (
+              <article class="p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-sm flex flex-col justify-between gap-3.5">
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="nat-badge px-2.5 py-1 rounded-md bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] text-xs font-semibold">
+                      {course.data.board}
+                    </span>
+                    <span class="text-xs font-medium text-[var(--nat-muted)]">{course.data.target_class}</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-[var(--nat-ink)]">
+                    <a href={courseUrl} class="hover:text-[var(--nat-accent)] no-underline text-[var(--nat-ink)]">
+                      {isHi ? course.data.title_hi : course.data.title_en}
+                    </a>
+                  </h3>
+                  <p class="text-sm text-[var(--nat-muted)] line-clamp-2">
+                    {isHi ? course.data.summary_hi : course.data.summary_en}
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-[var(--nat-border)] space-y-2.5">
+                  <dl class="space-y-1 text-xs sm:text-sm text-[var(--nat-ink)]">
+                    <div>
+                      <dt class="inline font-semibold text-[var(--nat-muted)]">{copy.timingsLabel}: </dt>
+                      <dd class="inline">{isHi ? course.data.timings_hi : course.data.timings_en}</dd>
+                    </div>
+                    <div>
+                      <dt class="inline font-semibold text-[var(--nat-muted)]">{copy.testsLabel}: </dt>
+                      <dd class="inline">{isHi ? course.data.tests_hi : course.data.tests_en}</dd>
+                    </div>
+                  </dl>
+                  <a
+                    href={courseUrl}
+                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--nat-accent)] hover:underline no-underline"
+                  >
+                    <span>{copy.courseDetailsLink}</span>
+                    <Icon name="arrow" size={15} />
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Crisp White Results Band -->
+<section class="bg-[var(--nat-surface)] border-y border-[var(--nat-border)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.resultsHeading}</h2>
+        <p class="text-sm text-[var(--nat-muted)] mt-1">{copy.resultsSub}</p>
+      </div>
+      <a href={resultsHref} class="nat-btn-secondary text-sm shrink-0">
+        <span>{copy.resultsAll}</span>
+        <Icon name="arrow" size={17} />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {
+        results.map((res) => {
+          const isTodo = res.body?.includes('TODO');
+          return (
+            <article class="p-5 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--nat-accent)]">
+                  {isHi ? res.data.exam_hi : res.data.exam_en} · {res.data.year}
+                </span>
+                {isTodo && (
+                  <span class="nat-badge px-2 py-0.5 rounded bg-[var(--nat-surface)] border border-[var(--nat-border)] text-[var(--nat-muted)] text-[11px] font-medium">
+                    {copy.placeholderBadge}
+                  </span>
+                )}
+              </div>
+              <p class="text-lg font-bold text-[var(--nat-ink)]">{res.data.score_or_rank}</p>
+              <p class="text-sm font-semibold text-[var(--nat-ink)]">
+                {isHi ? res.data.student_name_hi : res.data.student_name_en}
+              </p>
+              {(isHi ? res.data.quote_hi : res.data.quote_en) && (
+                <p class="text-xs text-[var(--nat-muted)] leading-[1.6]">
+                  "{isHi ? res.data.quote_hi : res.data.quote_en}"
+                </p>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 5. Warm Tinted Google Reviews Showcase (TODO: replace with exact verbatim Google reviews) -->
+<section class="bg-[var(--nat-surface-alt)] border-b border-[var(--nat-border)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Google G Badge SVG -->
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white border border-[var(--nat-border)] shadow-sm shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+          </span>
+          <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.reviewsTitle}</h2>
+          <div class="flex items-center gap-0.5" aria-hidden="true">
+            {Array.from({ length: 5 }).map(() => (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#f59e0b">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            ))}
+          </div>
+        </div>
+        <p class="text-sm text-[var(--nat-muted)]">
+          {copy.reviewsSub} · <span class="text-xs">{copy.reviewsPlaceholderNote}</span>
+        </p>
+      </div>
+
+      {
+        hasMapsUrl ? (
+          <a
+            href={site.maps_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nat-btn-secondary text-sm shrink-0 shadow-sm"
+          >
+            <Icon name="location" size={17} class="text-[var(--nat-accent)]" />
+            <span>{copy.reviewsMapBtn}</span>
+          </a>
+        ) : (
+          <a href={admissionsHref} class="nat-btn-secondary text-sm shrink-0 shadow-sm">
+            <Icon name="location" size={17} class="text-[var(--nat-accent)]" />
+            <span>{copy.reviewsMapBtn}</span>
+          </a>
+        )
+      }
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {
+        googleReviews.map((rev) => (
+          <article class="p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-sm flex flex-col gap-3.5">
+            <!-- Top Row: Colored Avatar + Name + Date on left, Google G on right -->
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span
+                  class:list={[
+                    'w-9 h-9 rounded-full text-white font-bold text-sm flex items-center justify-center shrink-0',
+                    rev.avatarBg,
+                  ]}
+                  aria-hidden="true"
+                >
+                  {rev.initial}
+                </span>
+                <div class="min-w-0">
+                  <p class="font-bold text-sm text-[var(--nat-ink)] truncate">{rev.author}</p>
+                  <p class="text-xs text-[var(--nat-muted)]">{rev.date}</p>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" class="shrink-0" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+            </div>
+
+            <!-- Middle Row: 4 or 5 filled amber stars -->
+            <div class="flex items-center gap-0.5" aria-label={`${rev.rating} out of 5 stars`}>
+              {Array.from({ length: 5 }).map((_, idx) => (
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill={idx < rev.rating ? '#f59e0b' : '#e2e8f0'}
+                  aria-hidden="true"
+                >
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              ))}
+            </div>
+
+            <!-- Bottom: Clean Quoted Review Text -->
+            <p class="text-sm text-[var(--nat-ink)] leading-[1.7]">“{rev.text}”</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 6. Crisp White 3-Step Teaching Methodology -->
+<section class="bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+    <div>
+      <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.methodHeading}</h2>
+      <p class="text-sm text-[var(--nat-muted)] mt-1">{copy.methodSub}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {
+        copy.methodSteps.map((step) => (
+          <div class="p-5 sm:p-6 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-wider text-[var(--nat-accent)] bg-[var(--nat-accent-soft)] px-2.5 py-1 rounded-md">
+                {step.num}
+              </span>
+              <Icon name={step.icon} size={22} class="text-[var(--nat-accent)]" />
+            </div>
+            <h3 class="text-base font-bold text-[var(--nat-ink)]">{step.title}</h3>
+            <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">{step.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 7. Deep Navy Final CTA Band -->
+<section class="bg-[#162D4A] text-white">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-2.5 max-w-2xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">{copy.visitHeading}</h2>
+        <p class="text-sm sm:text-base text-slate-200">{copy.visitSub}</p>
+        <div class="pt-1 space-y-1 text-sm text-slate-100">
+          <p><span class="font-semibold text-white">{copy.visitAddressLabel}:</span> {address}</p>
+          <p><span class="font-semibold text-white">{copy.visitHoursLabel}:</span> {hours}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a
+          href={`https://wa.me/${site.whatsapp_number}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nat-btn-whatsapp"
+        >
+          <Icon name="whatsapp" size={19} />
+          <span>{copy.visitWa}</span>
+        </a>
+        <a
+          href={admissionsHref}
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white text-[#162D4A] font-semibold text-sm hover:bg-slate-100 transition-colors no-underline"
+        >
+          <Icon name="directions" size={18} />
+          <span>{copy.visitAdmissions}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

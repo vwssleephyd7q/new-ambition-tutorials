@@ -1,0 +1,394 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: site_settings
+    label: Site Settings
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - name: institute_name
+        label: Institute Name (EN)
+        type: string
+        required: true
+      - name: institute_name_hi
+        label: Institute Name (HI)
+        type: string
+        required: true
+      - name: established
+        label: Established Year
+        type: number
+        required: true
+      - name: phone_display
+        label: Primary Phone (Display)
+        type: string
+        required: true
+      - name: phone_tel
+        label: Primary Phone (tel link, e.g. +919219626863)
+        type: string
+        required: true
+      - name: whatsapp_number
+        label: WhatsApp Number (country code + digits, no +)
+        type: string
+        required: true
+      - name: address_en
+        label: Address (EN)
+        type: text
+        required: true
+      - name: address_hi
+        label: Address (HI)
+        type: text
+        required: true
+      - name: hours_en
+        label: Opening Hours (EN)
+        type: string
+        required: true
+      - name: hours_hi
+        label: Opening Hours (HI)
+        type: string
+        required: true
+      - name: google_rating
+        label: Google Rating (e.g. 4.7)
+        type: string
+        required: true
+      - name: google_reviews_count
+        label: Google Reviews Subtitle
+        type: string
+        required: true
+      - name: google_rating_text_en
+        label: Google Rating Summary (EN)
+        type: string
+        required: true
+      - name: google_rating_text_hi
+        label: Google Rating Summary (HI)
+        type: string
+        required: true
+      - name: maps_url
+        label: Google Maps URL
+        type: string
+      - name: instagram_url
+        label: Instagram URL
+        type: string
+      - name: facebook_url
+        label: Facebook URL
+        type: string
+
+  - name: courses
+    label: Courses & Batches
+    type: collection
+    path: src/content/courses
+    view:
+      fields: [title_en, board, target_class, batch_status]
+    fields:
+      - name: title_en
+        label: Course Title (EN)
+        type: string
+        required: true
+      - name: title_hi
+        label: Course Title (HI)
+        type: string
+        required: true
+      - name: board
+        label: Board / Exam Track
+        type: select
+        options:
+          values:
+            - UP Board
+            - CBSE
+            - UP Board & CBSE
+            - CUET / BHU Entrance
+        required: true
+      - name: target_class
+        label: Class / Level
+        type: string
+        required: true
+      - name: subjects_en
+        label: Subjects Covered (EN)
+        type: string
+        required: true
+      - name: subjects_hi
+        label: Subjects Covered (HI)
+        type: string
+        required: true
+      - name: medium_en
+        label: Medium of Teaching (EN)
+        type: string
+        required: true
+      - name: medium_hi
+        label: Medium of Teaching (HI)
+        type: string
+        required: true
+      - name: timings_en
+        label: Batch Timings (EN)
+        type: string
+        required: true
+      - name: timings_hi
+        label: Batch Timings (HI)
+        type: string
+        required: true
+      - name: fee_en
+        label: Fee Structure (EN)
+        type: string
+        required: true
+      - name: fee_hi
+        label: Fee Structure (HI)
+        type: string
+        required: true
+      - name: tests_en
+        label: Test Schedule (EN)
+        type: string
+        required: true
+      - name: tests_hi
+        label: Test Schedule (HI)
+        type: string
+        required: true
+      - name: demo_info_en
+        label: Demo Class Info (EN)
+        type: string
+      - name: demo_info_hi
+        label: Demo Class Info (HI)
+        type: string
+      - name: batch_status
+        label: Batch Status
+        type: select
+        options:
+          values:
+            - Admissions Open
+            - Limited Seats
+            - Upcoming Batch
+        default: Admissions Open
+      - name: summary_en
+        label: Short Summary (EN)
+        type: text
+        required: true
+      - name: summary_hi
+        label: Short Summary (HI)
+        type: text
+        required: true
+      - name: body_en
+        label: Detailed Syllabus & Notes (EN)
+        type: rich-text
+        required: true
+      - name: body_hi
+        label: Detailed Syllabus & Notes (HI)
+        type: rich-text
+        required: true
+      - name: order
+        label: Display Order
+        type: number
+        default: 1
+      - name: featured
+        label: Show on Home Page
+        type: boolean
+        default: true
+
+  - name: results
+    label: Student Results
+    type: collection
+    path: src/content/results
+    view:
+      fields: [student_name_en, exam_en, score_or_rank, year]
+    fields:
+      - name: student_name_en
+        label: Student Name (EN)
+        type: string
+        required: true
+      - name: student_name_hi
+        label: Student Name (HI)
+        type: string
+        required: true
+      - name: exam_en
+        label: Exam / Board (EN)
+        type: string
+        required: true
+      - name: exam_hi
+        label: Exam / Board (HI)
+        type: string
+        required: true
+      - name: score_or_rank
+        label: Score / Percentile / Rank
+        type: string
+        required: true
+      - name: year
+        label: Exam Year
+        type: number
+        required: true
+      - name: school_or_college_en
+        label: School / University (EN)
+        type: string
+      - name: school_or_college_hi
+        label: School / University (HI)
+        type: string
+      - name: quote_en
+        label: Student / Parent Note (EN)
+        type: text
+      - name: quote_hi
+        label: Student / Parent Note (HI)
+        type: text
+      - name: photo
+        label: Student Photo
+        type: image
+      - name: featured
+        label: Highlight on Home Page
+        type: boolean
+        default: true
+      - name: order
+        label: Display Order
+        type: number
+        default: 1
+
+  - name: teachers
+    label: Teachers & Faculty
+    type: collection
+    path: src/content/teachers
+    view:
+      fields: [name_en, subject_en, experience_en]
+    fields:
+      - name: name_en
+        label: Teacher Name (EN)
+        type: string
+        required: true
+      - name: name_hi
+        label: Teacher Name (HI)
+        type: string
+        required: true
+      - name: subject_en
+        label: Subject & Classes (EN)
+        type: string
+        required: true
+      - name: subject_hi
+        label: Subject & Classes (HI)
+        type: string
+        required: true
+      - name: qualification_en
+        label: Qualification (EN)
+        type: string
+      - name: qualification_hi
+        label: Qualification (HI)
+        type: string
+      - name: experience_en
+        label: Teaching Experience (EN)
+        type: string
+        required: true
+      - name: experience_hi
+        label: Teaching Experience (HI)
+        type: string
+        required: true
+      - name: bio_en
+        label: About Teacher (EN)
+        type: text
+        required: true
+      - name: bio_hi
+        label: About Teacher (HI)
+        type: text
+        required: true
+      - name: photo
+        label: Teacher Photo
+        type: image
+      - name: order
+        label: Display Order
+        type: number
+        default: 1
+
+  - name: notices
+    label: Notices & Announcements
+    type: collection
+    path: src/content/notices
+    view:
+      fields: [title_en, category, published_at, active]
+    fields:
+      - name: title_en
+        label: Notice Title (EN)
+        type: string
+        required: true
+      - name: title_hi
+        label: Notice Title (HI)
+        type: string
+        required: true
+      - name: category
+        label: Notice Type
+        type: select
+        options:
+          values:
+            - Admissions
+            - Test Schedule
+            - Batch Timing
+            - Holiday / General
+        default: Admissions
+      - name: published_at
+        label: Date
+        type: date
+        required: true
+      - name: summary_en
+        label: Notice Details (EN)
+        type: text
+        required: true
+      - name: summary_hi
+        label: Notice Details (HI)
+        type: text
+        required: true
+      - name: active
+        label: Show on Website
+        type: boolean
+        default: true
+      - name: pinned
+        label: Pin to Top
+        type: boolean
+        default: false
+
+  - name: blog
+    label: Blog & Guidance
+    type: collection
+    path: src/content/blog
+    view:
+      fields: [title_en, category_en, published_at]
+    fields:
+      - name: title_en
+        label: Post Title (EN)
+        type: string
+        required: true
+      - name: title_hi
+        label: Post Title (HI)
+        type: string
+        required: true
+      - name: category_en
+        label: Category (EN)
+        type: string
+        required: true
+      - name: category_hi
+        label: Category (HI)
+        type: string
+        required: true
+      - name: published_at
+        label: Publish Date
+        type: date
+        required: true
+      - name: read_time_en
+        label: Read Time (EN)
+        type: string
+        default: 4 min read
+      - name: read_time_hi
+        label: Read Time (HI)
+        type: string
+        default: 4 मिनट
+      - name: cover_image
+        label: Cover Image
+        type: image
+      - name: summary_en
+        label: Short Summary (EN)
+        type: text
+        required: true
+      - name: summary_hi
+        label: Short Summary (HI)
+        type: text
+        required: true
+      - name: body_en
+        label: Article Body (EN)
+        type: rich-text
+        required: true
+      - name: body_hi
+        label: Article Body (HI)
+        type: rich-text
+        required: true

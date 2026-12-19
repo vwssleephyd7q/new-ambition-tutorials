@@ -1,0 +1,307 @@
+---
+import { getCollection } from 'astro:content';
+import site from '../../data/site.json';
+import { renderSimpleMarkdown } from '../../lib/markdown';
+import type { Lang } from '../../lib/i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isHi = lang === 'hi';
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+const testNotices = (await getCollection('notices'))
+  .filter((n) => n.data.active && n.data.category === 'Test Schedule')
+  .sort((a, b) => b.data.published_at.getTime() - a.data.published_at.getTime());
+
+const filters = [
+  { id: 'All', label: isHi ? 'सभी' : 'All' },
+  { id: 'UP Board', label: 'UP Board' },
+  { id: 'CBSE', label: 'CBSE' },
+  { id: 'ICSE', label: 'ICSE' },
+  { id: 'CUET / BHU Entrance', label: 'CUET / BHU Entrance' },
+];
+
+const copy = isHi
+  ? {
+      pageTitle: 'कोर्स, फीस और बैच टाइमिंग',
+      pageSub: 'UP Board, CBSE और CUET / BHU एंट्रेंस के सभी बैच, सिलेबस और टेस्ट की जानकारी।',
+      filterLabel: 'बोर्ड चुनें:',
+      subjects: 'विषय',
+      medium: 'माध्यम',
+      timings: 'बैच टाइमिंग',
+      fee: 'फीस',
+      tests: 'टेस्ट',
+      demo: 'डेमो क्लास',
+      waPrefix: 'नमस्ते न्यू एम्बिशन ट्यूटोरियल्स, मुझे इस बैच की फीस और टाइमिंग की जानकारी चाहिए: ',
+      waBtn: 'व्हाट्सएप पर पूछें',
+      detailsBtn: 'सिलेबस और पूरा विवरण',
+      emptyTitle: 'इस बोर्ड का बैच अभी ऑनलाइन लिस्ट नहीं है',
+      emptyBody: 'नए बैच और टाइमिंग की सही जानकारी के लिए सीधे कॉल या व्हाट्सएप करें।',
+      callBtn: `कॉल करें (${site.phone_display})`,
+      testSectionTitle: 'टेस्ट और असेसमेंट सिस्टम',
+      testSectionSub: 'सिर्फ कोर्स पूरा कराना काफी नहीं है—हर चैप्टर के बाद लिखित और ऑब्जेक्टिव टेस्ट से तैयारी जांची जाती है।',
+      testPoints: [
+        { title: 'हर 15 दिन में चैप्टर टेस्ट', desc: 'बोर्ड पैटर्न पर लिखित प्रश्न और CUET के लिए MCQ स्पीड टेस्ट।' },
+        { title: 'कॉपी जांच और गलती सुधार', desc: 'टेस्ट की कॉपियां जांची जाती हैं और बुधवार के डाउट सेशन में कमजोर टॉपिक दोबारा समझाए जाते हैं।' },
+        { title: 'पेरेंट्स को सीधी जानकारी', desc: 'अटेंडेंस और टेस्ट के नंबर समय-समय पर पेरेंट्स को बताए जाते हैं।' },
+      ],
+    }
+  : {
+      pageTitle: 'Courses, Fees & Test Details',
+      pageSub: 'Active batches for UP Board, CBSE, and CUET / BHU Entrance at our Ravindrapuri centre.',
+      filterLabel: 'Filter by board:',
+      subjects: 'Subjects',
+      medium: 'Medium',
+      timings: 'Timings',
+      fee: 'Fee Plan',
+      tests: 'Tests',
+      demo: 'Demo Class',
+      waPrefix: 'Hello New Ambition Tutorials, I would like fee and timing details for: ',
+      waBtn: 'Enquire on WhatsApp',
+      detailsBtn: 'Full Syllabus & Details',
+      emptyTitle: 'No batch listed under this filter yet',
+      emptyBody: 'Please call or message us on WhatsApp to check current seat availability for this board.',
+      callBtn: `Call ${site.phone_display}`,
+      testSectionTitle: 'Test Schedule & Assessment',
+      testSectionSub: 'Every batch follows a regular testing cycle so students spot weak chapters early.',
+      testPoints: [
+        { title: 'Fortnightly Chapter Tests', desc: 'Written board-pattern papers for Class 9–12 and timed MCQs for CUET / BHU.' },
+        { title: 'Checked Answer Sheets', desc: 'Teachers review step-marking, diagrams, and units, then discuss mistakes on Wednesdays.' },
+        { title: 'Direct Parent Updates', desc: 'Regular updates on test performance and class attendance.' },
+      ],
+    };
+
+function getMatchBoards(board: string): string {
+  if (board === 'UP Board & CBSE') return 'UP Board,CBSE';
+  return board;
+}
+---
+
+<section class="border-b border-[var(--nat-border)] bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-5">
+    <div class="max-w-3xl space-y-2">
+      <h1 class="text-2xl sm:text-3xl font-bold text-[var(--nat-ink)]">{copy.pageTitle}</h1>
+      <p class="text-sm sm:text-base text-[var(--nat-muted)]">{copy.pageSub}</p>
+    </div>
+
+    <!-- Custom Button Filter Tabs (no native <select>) -->
+    <div class="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label={copy.filterLabel}>
+      {
+        filters.map((f, idx) => (
+          <button
+            type="button"
+            data-course-filter={f.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'min-h-[44px] px-4 py-2 rounded-full border text-sm font-semibold cursor-pointer transition-colors',
+              idx === 0
+                ? 'bg-[var(--nat-accent)] border-[var(--nat-accent)] text-white'
+                : 'bg-[var(--nat-surface)] border-[var(--nat-border)] text-[var(--nat-ink)] hover:bg-[var(--nat-surface-alt)]',
+            ]}
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Course Cards -->
+<section class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+  <div id="nat-courses-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    {
+      courses.map((course) => {
+        const title = isHi ? course.data.title_hi : course.data.title_en;
+        const subjects = isHi ? course.data.subjects_hi : course.data.subjects_en;
+        const medium = isHi ? course.data.medium_hi : course.data.medium_en;
+        const timings = isHi ? course.data.timings_hi : course.data.timings_en;
+        const fee = isHi ? course.data.fee_hi : course.data.fee_en;
+        const tests = isHi ? course.data.tests_hi : course.data.tests_en;
+        const demo = isHi ? course.data.demo_info_hi : course.data.demo_info_en;
+        const bodyHtml = renderSimpleMarkdown(isHi ? course.data.body_hi : course.data.body_en);
+        const courseUrl = `${isHi ? '/hi' : ''}/courses/${course.slug}`;
+        const waUrl = `https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(copy.waPrefix + title)}`;
+
+        return (
+          <article
+            data-course-card
+            data-boards={getMatchBoards(course.data.board)}
+            class="p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] flex flex-col justify-between gap-5"
+          >
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="nat-badge px-2.5 py-1 rounded-md bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] text-xs font-semibold">
+                    {course.data.board}
+                  </span>
+                  <span class="nat-badge px-2.5 py-1 rounded-md bg-[var(--nat-surface-alt)] text-[var(--nat-ink)] text-xs font-medium">
+                    {course.data.target_class}
+                  </span>
+                </div>
+                <span class="nat-badge px-2.5 py-1 rounded-full bg-[#e8f5ee] text-[#146c43] text-xs font-semibold">
+                  {course.data.batch_status}
+                </span>
+              </div>
+
+              <h2 class="text-xl font-bold text-[var(--nat-ink)]">
+                <a href={courseUrl} class="hover:text-[var(--nat-accent)] no-underline text-[var(--nat-ink)]">
+                  {title}
+                </a>
+              </h2>
+              <p class="text-sm text-[var(--nat-muted)]">{isHi ? course.data.summary_hi : course.data.summary_en}</p>
+
+              <dl class="p-4 rounded-xl bg-[var(--nat-bg)] border border-[var(--nat-border)] space-y-2 text-sm">
+                <div>
+                  <dt class="font-semibold text-[var(--nat-muted)] inline">{copy.subjects}: </dt>
+                  <dd class="inline text-[var(--nat-ink)]">{subjects}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-[var(--nat-muted)] inline">{copy.medium}: </dt>
+                  <dd class="inline text-[var(--nat-ink)]">{medium}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-[var(--nat-muted)] inline">{copy.timings}: </dt>
+                  <dd class="inline text-[var(--nat-ink)]">{timings}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-[var(--nat-muted)] inline">{copy.fee}: </dt>
+                  <dd class="inline text-[var(--nat-ink)]">{fee}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-[var(--nat-muted)] inline">{copy.tests}: </dt>
+                  <dd class="inline text-[var(--nat-ink)]">{tests}</dd>
+                </div>
+                {demo && (
+                  <div>
+                    <dt class="font-semibold text-[var(--nat-muted)] inline">{copy.demo}: </dt>
+                    <dd class="inline text-[var(--nat-ink)]">{demo}</dd>
+                  </div>
+                )}
+              </dl>
+
+              <div class="text-sm pt-1" set:html={bodyHtml} />
+            </div>
+
+            <div class="pt-2 border-t border-[var(--nat-border)] flex flex-wrap gap-2.5">
+              <a href={courseUrl} class="nat-btn-primary text-sm">
+                <span>{copy.detailsBtn}</span>
+                <Icon name="arrow" size={16} />
+              </a>
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp flex-1 text-sm">
+                <Icon name="whatsapp" size={18} />
+                <span>{copy.waBtn}</span>
+              </a>
+              <a href={`tel:${site.phone_tel}`} class="nat-btn-secondary text-sm">
+                <Icon name="phone" size={18} class="text-[var(--nat-accent)]" />
+                <span>{site.phone_display}</span>
+              </a>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <!-- Empty state when a board filter has no entries -->
+  <div
+    id="nat-courses-empty"
+    class="hidden p-6 sm:p-8 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] text-center max-w-xl mx-auto space-y-3"
+  >
+    <div class="flex justify-center">
+      <Icon name="info" size={30} class="text-[var(--nat-accent)]" />
+    </div>
+    <h2 class="text-lg font-bold text-[var(--nat-ink)]">{copy.emptyTitle}</h2>
+    <p class="text-sm text-[var(--nat-muted)]">{copy.emptyBody}</p>
+    <div class="flex flex-wrap justify-center gap-3 pt-2">
+      <a href={`https://wa.me/${site.whatsapp_number}`} target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp text-sm">
+        <Icon name="whatsapp" size={17} />
+        <span>{copy.waBtn}</span>
+      </a>
+      <a href={`tel:${site.phone_tel}`} class="nat-btn-secondary text-sm">
+        <Icon name="phone" size={17} />
+        <span>{copy.callBtn}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Test Schedule & Assessment Section -->
+<section class="border-t border-[var(--nat-border)] bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+    <div>
+      <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.testSectionTitle}</h2>
+      <p class="text-sm text-[var(--nat-muted)] mt-1">{copy.testSectionSub}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {
+        copy.testPoints.map((pt) => (
+          <div class="p-5 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] space-y-1.5">
+            <h3 class="font-bold text-base text-[var(--nat-ink)]">{pt.title}</h3>
+            <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">{pt.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      testNotices.length > 0 && (
+        <div class="space-y-2.5 pt-2">
+          {testNotices.map((n) => (
+            <div class="p-4 rounded-xl bg-[var(--nat-accent-soft)] border border-[#cfdbe8] flex items-start gap-3">
+              <Icon name="assignment" size={20} class="text-[var(--nat-accent)] mt-0.5" />
+              <div>
+                <p class="font-bold text-sm text-[var(--nat-ink)]">{isHi ? n.data.title_hi : n.data.title_en}</p>
+                <p class="text-xs sm:text-sm text-[var(--nat-muted)]">{isHi ? n.data.summary_hi : n.data.summary_en}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var filterBtns = document.querySelectorAll('[data-course-filter]');
+    var cards = document.querySelectorAll('[data-course-card]');
+    var emptyEl = document.getElementById('nat-courses-empty');
+    if (!filterBtns.length || !cards.length) return;
+
+    function applyFilter(selected) {
+      filterBtns.forEach(function (btn) {
+        var active = btn.getAttribute('data-course-filter') === selected;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className =
+          'min-h-[44px] px-4 py-2 rounded-full border text-sm font-semibold cursor-pointer transition-colors ' +
+          (active
+            ? 'bg-[var(--nat-accent)] border-[var(--nat-accent)] text-white'
+            : 'bg-[var(--nat-surface)] border-[var(--nat-border)] text-[var(--nat-ink)] hover:bg-[var(--nat-surface-alt)]');
+      });
+
+      var visibleCount = 0;
+      cards.forEach(function (card) {
+        var boards = (card.getAttribute('data-boards') || '').split(',');
+        var show = selected === 'All' || boards.indexOf(selected) !== -1;
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFilter(btn.getAttribute('data-course-filter') || 'All');
+      });
+    });
+  })();
+</script>

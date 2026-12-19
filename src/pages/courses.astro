@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CoursesView from '../components/pages/CoursesView.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  lang="en"
+  title={`Courses, Fees & Test Schedule | ${site.institute_name}`}
+  description="View UP Board, CBSE, and CUET / BHU Entrance batches, evening timings, fee details, and fortnightly test schedules at New Ambition Tutorials, Ravindrapuri, Varanasi."
+  altPath="/hi/courses"
+>
+  <CoursesView lang="en" />
+</BaseLayout>

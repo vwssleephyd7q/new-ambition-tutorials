@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdmissionsView from '../../components/pages/AdmissionsView.astro';
+import site from '../../data/site.json';
+---
+
+<BaseLayout
+  lang="hi"
+  title={`एडमिशन और संपर्क | ${site.institute_name_hi}`}
+  description="एडमिशन की प्रक्रिया, जरूरी दस्तावेज, रवींद्रपुरी पता (अग्रिम हॉस्पिटल के पास), ऑफिस समय और कॉल / व्हाट्सएप नंबर।"
+  altPath="/admissions"
+>
+  <AdmissionsView lang="hi" />
+</BaseLayout>

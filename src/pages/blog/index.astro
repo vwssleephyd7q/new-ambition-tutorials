@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogListView from '../../components/pages/BlogListView.astro';
+import site from '../../data/site.json';
+---
+
+<BaseLayout
+  lang="en"
+  title={`Blog & Notice Board | ${site.institute_name}`}
+  description="Active batch and test notices plus practical study guides for CBSE, UP Board, and CUET / BHU Entrance students."
+  altPath="/hi/blog"
+>
+  <BlogListView lang="en" />
+</BaseLayout>

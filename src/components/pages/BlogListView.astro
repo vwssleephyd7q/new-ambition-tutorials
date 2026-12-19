@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import type { Lang } from '../../lib/i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isHi = lang === 'hi';
+
+const notices = (await getCollection('notices'))
+  .filter((n) => n.data.active)
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.published_at.getTime() - a.data.published_at.getTime());
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.published_at.getTime() - a.data.published_at.getTime()
+);
+
+const prefix = isHi ? '/hi' : '';
+
+const copy = isHi
+  ? {
+      pageTitle: 'ब्लॉग, तैयारी गाइड और नोटिस बोर्ड',
+      pageSub: 'बोर्ड एग्जाम, CUET की तैयारी और रवींद्रपुरी सेंटर के ताजा नोटिस।',
+      noticesTitle: 'नोटिस बोर्ड',
+      pinnedBadge: 'जरूरी',
+      postsTitle: 'छात्रों और पेरेंट्स के लिए गाइड',
+      readMore: 'पूरा लेख पढ़ें',
+    }
+  : {
+      pageTitle: 'Blog, Study Guides & Notices',
+      pageSub: 'Practical board exam and CUET guidance along with active centre notices.',
+      noticesTitle: 'Notice Board',
+      pinnedBadge: 'Pinned',
+      postsTitle: 'Study & Exam Guides',
+      readMore: 'Read full guide',
+    };
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString(isHi ? 'hi-IN' : 'en-IN', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+---
+
+<section class="border-b border-[var(--nat-border)] bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-2">
+    <h1 class="text-2xl sm:text-3xl font-bold text-[var(--nat-ink)]">{copy.pageTitle}</h1>
+    <p class="text-sm sm:text-base text-[var(--nat-muted)]">{copy.pageSub}</p>
+  </div>
+</section>
+
+<!-- Active Notices -->
+<section class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-4">
+  <h2 class="text-xl font-bold text-[var(--nat-ink)]">{copy.noticesTitle}</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    {
+      notices.map((n) => (
+        <article class="p-5 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="nat-badge px-2.5 py-0.5 rounded bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] text-xs font-semibold">
+              {n.data.category}
+            </span>
+            {n.data.pinned && (
+              <span class="nat-badge px-2 py-0.5 rounded bg-[var(--nat-accent)] text-white text-[11px] font-semibold">
+                {copy.pinnedBadge}
+              </span>
+            )}
+          </div>
+          <h3 class="font-bold text-base text-[var(--nat-ink)]">
+            {isHi ? n.data.title_hi : n.data.title_en}
+          </h3>
+          <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">
+            {isHi ? n.data.summary_hi : n.data.summary_en}
+          </p>
+          <p class="text-xs text-[var(--nat-muted)] pt-1">{formatDate(n.data.published_at)}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<!-- Blog / Exam Guides -->
+<section class="border-t border-[var(--nat-border)] bg-[var(--nat-surface)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-5">
+    <h2 class="text-xl font-bold text-[var(--nat-ink)]">{copy.postsTitle}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {
+        posts.map((post) => {
+          const href = `${prefix}/blog/${post.slug}`;
+          return (
+            <article class="p-6 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--nat-muted)]">
+                  <span class="nat-badge px-2.5 py-0.5 rounded bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] font-semibold">
+                    {isHi ? post.data.category_hi : post.data.category_en}
+                  </span>
+                  <span>
+                    {formatDate(post.data.published_at)} · {isHi ? post.data.read_time_hi : post.data.read_time_en}
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-[var(--nat-ink)]">
+                  <a href={href} class="hover:text-[var(--nat-accent)] no-underline text-[var(--nat-ink)]">
+                    {isHi ? post.data.title_hi : post.data.title_en}
+                  </a>
+                </h3>
+                <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">
+                  {isHi ? post.data.summary_hi : post.data.summary_en}
+                </p>
+              </div>
+              <div>
+                <a href={href} class="nat-btn-secondary text-sm">
+                  <span>{copy.readMore}</span>
+                  <Icon name="arrow" size={17} />
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

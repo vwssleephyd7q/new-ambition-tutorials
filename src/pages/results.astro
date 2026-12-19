@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResultsView from '../components/pages/ResultsView.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  lang="en"
+  title={`Results & Classroom Gallery | ${site.institute_name}`}
+  description="Board exam scores, CUET / BHU Entrance selections, and classroom gallery from New Ambition Tutorials, Ravindrapuri, Varanasi."
+  altPath="/hi/results"
+>
+  <ResultsView lang="en" />
+</BaseLayout>

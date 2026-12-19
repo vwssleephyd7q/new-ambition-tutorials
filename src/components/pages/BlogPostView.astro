@@ -1,0 +1,199 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import site from '../../data/site.json';
+import { renderSimpleMarkdown } from '../../lib/markdown';
+import type { Lang } from '../../lib/i18n';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+  post: CollectionEntry<'blog'>;
+}
+
+const { lang, post } = Astro.props;
+const isHi = lang === 'hi';
+
+const backHref = isHi ? '/hi/blog' : '/blog';
+const title = isHi ? post.data.title_hi : post.data.title_en;
+const category = isHi ? post.data.category_hi : post.data.category_en;
+const readTime = isHi ? post.data.read_time_hi : post.data.read_time_en;
+const summary = isHi ? post.data.summary_hi : post.data.summary_en;
+const bodyHtml = renderSimpleMarkdown(isHi ? post.data.body_hi : post.data.body_en);
+
+const formattedDate = post.data.published_at.toLocaleDateString(isHi ? 'hi-IN' : 'en-IN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const copy = isHi
+  ? {
+      back: 'सभी लेख और नोटिस पर वापस जाएं',
+      shareLabel: 'इस लेख को शेयर करें:',
+      shareWa: 'व्हाट्सएप पर शेयर करें',
+      copyLink: 'लिंक कॉपी करें',
+      copiedLink: 'लिंक कॉपी हो गया',
+      nativeShare: 'शेयर करें',
+      ctaTitle: 'बैच टाइमिंग या डेमो क्लास के बारे में पूछना है?',
+      ctaGuide: 'क्विक गाइड खोलें',
+      ctaWa: 'व्हाट्सएप करें',
+    }
+  : {
+      back: 'Back to all guides & notices',
+      shareLabel: 'Share this guide:',
+      shareWa: 'Share on WhatsApp',
+      copyLink: 'Copy link',
+      copiedLink: 'Copied!',
+      nativeShare: 'Share',
+      ctaTitle: 'Have questions about batch timings or demo classes?',
+      ctaGuide: 'Open Quick Guide',
+      ctaWa: 'Message on WhatsApp',
+    };
+---
+
+<article class="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-6">
+  <a href={backHref} class="nat-btn-secondary text-sm">
+    <Icon name="arrow-back" size={17} />
+    <span>{copy.back}</span>
+  </a>
+
+  <header class="space-y-3 pb-5 border-b border-[var(--nat-border)]">
+    <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--nat-muted)]">
+      <span class="nat-badge px-2.5 py-1 rounded bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] font-semibold">
+        {category}
+      </span>
+      <span>{formattedDate}</span>
+      <span>·</span>
+      <span>{readTime}</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-bold text-[var(--nat-ink)] leading-[1.4]">{title}</h1>
+    <p class="text-base text-[var(--nat-muted)] leading-[1.65]">{summary}</p>
+  </header>
+
+  {
+    post.data.cover_image && (
+      <img
+        src={post.data.cover_image}
+        alt={title}
+        loading="lazy"
+        class="w-full max-h-80 object-cover rounded-2xl border border-[var(--nat-border)]"
+      />
+    )
+  }
+
+  <div class="prose-nat text-base" set:html={bodyHtml} />
+
+  <!-- Quiet Blog Share Bar -->
+  <div
+    class="pt-5 border-t border-[var(--nat-border)] flex flex-wrap items-center justify-between gap-3"
+    data-blog-share
+    data-share-title={title}
+    data-copy-label={copy.copyLink}
+    data-copied-label={copy.copiedLink}
+  >
+    <span class="text-xs sm:text-sm font-semibold text-[var(--nat-muted)]">{copy.shareLabel}</span>
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        id="nat-blog-wa-share"
+        href={`https://wa.me/?text=${encodeURIComponent(title)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nat-btn-secondary text-xs sm:text-sm"
+      >
+        <Icon name="whatsapp" size={16} class="text-[var(--nat-whatsapp)]" />
+        <span>{copy.shareWa}</span>
+      </a>
+
+      <button
+        type="button"
+        id="nat-blog-copy-btn"
+        class="nat-btn-secondary text-xs sm:text-sm"
+      >
+        <span id="nat-blog-copy-icon">
+          <Icon name="copy" size={16} class="text-[var(--nat-accent)]" />
+        </span>
+        <span id="nat-blog-check-icon" class="hidden text-[var(--nat-whatsapp)]">
+          <Icon name="check" size={16} />
+        </span>
+        <span id="nat-blog-copy-text">{copy.copyLink}</span>
+      </button>
+
+      <button
+        type="button"
+        id="nat-blog-native-share"
+        class="hidden nat-btn-secondary text-xs sm:text-sm"
+      >
+        <Icon name="share" size={16} class="text-[var(--nat-accent)]" />
+        <span>{copy.nativeShare}</span>
+      </button>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var root = document.querySelector('[data-blog-share]');
+      var waLink = document.getElementById('nat-blog-wa-share');
+      var copyBtn = document.getElementById('nat-blog-copy-btn');
+      var copyIcon = document.getElementById('nat-blog-copy-icon');
+      var checkIcon = document.getElementById('nat-blog-check-icon');
+      var copyText = document.getElementById('nat-blog-copy-text');
+      var nativeBtn = document.getElementById('nat-blog-native-share');
+      if (!root) return;
+
+      var title = root.getAttribute('data-share-title') || document.title;
+      var pageUrl = window.location.href;
+
+      if (waLink) {
+        waLink.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(title + ' — ' + pageUrl));
+      }
+
+      if (copyBtn && copyText && copyIcon && checkIcon) {
+        var defaultLabel = root.getAttribute('data-copy-label') || 'Copy link';
+        var copiedLabel = root.getAttribute('data-copied-label') || 'Copied!';
+        var resetTimer = null;
+
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pageUrl).catch(function () {});
+          }
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          copyText.textContent = copiedLabel;
+
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            copyIcon.classList.remove('hidden');
+            checkIcon.classList.add('hidden');
+            copyText.textContent = defaultLabel;
+          }, 2000);
+        });
+      }
+
+      if (nativeBtn && typeof navigator.share === 'function') {
+        nativeBtn.classList.remove('hidden');
+        nativeBtn.addEventListener('click', function () {
+          navigator.share({ title: title, url: pageUrl }).catch(function () {});
+        });
+      }
+    })();
+  </script>
+
+  <aside class="mt-8 p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <p class="font-bold text-base text-[var(--nat-ink)]">{copy.ctaTitle}</p>
+    <div class="flex flex-wrap gap-2.5 shrink-0">
+      <button type="button" data-open-enquiry class="nat-btn-primary text-sm">
+        <Icon name="book" size={17} />
+        <span>{copy.ctaGuide}</span>
+      </button>
+      <a
+        href={`https://wa.me/${site.whatsapp_number}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nat-btn-whatsapp text-sm"
+      >
+        <Icon name="whatsapp" size={17} />
+        <span>{copy.ctaWa}</span>
+      </a>
+    </div>
+  </aside>
+</article>

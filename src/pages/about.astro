@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutView from '../components/pages/AboutView.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  lang="en"
+  title={`About Us & Teachers | ${site.institute_name}`}
+  description="Serving Varanasi students since 2007. Meet Manish Sir (Chemistry), Ajay Sir, and our faculty at New Ambition Tutorials, Ravindrapuri."
+  altPath="/hi/about"
+>
+  <AboutView lang="en" />
+</BaseLayout>

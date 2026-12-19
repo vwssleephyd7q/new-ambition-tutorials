@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --nat-bg: #faf9f6;
+    --nat-surface: #ffffff;
+    --nat-surface-alt: #f3f0e8;
+    --nat-border: #e4dfd3;
+    --nat-ink: #1c242b;
+    --nat-muted: #4e5964;
+    --nat-accent: #1e3a5f;
+    --nat-accent-hover: #162d4a;
+    --nat-accent-soft: #eef3f8;
+    --nat-whatsapp: #146c43;
+    --nat-whatsapp-hover: #0f5132;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--nat-bg);
+    color: var(--nat-ink);
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ensure Devanagari matras and descenders never clip */
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  a,
+  button,
+  li,
+  span {
+    overflow-wrap: anywhere;
+  }
+}
+
+.nat-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.625rem;
+  background-color: var(--nat-accent);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 120ms ease;
+  cursor: pointer;
+}
+
+.nat-btn-primary:hover {
+  background-color: var(--nat-accent-hover);
+}
+
+.nat-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.nat-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.625rem;
+  background-color: var(--nat-surface);
+  color: var(--nat-ink);
+  border: 1px solid var(--nat-border);
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+  cursor: pointer;
+}
+
+.nat-btn-secondary:hover {
+  background-color: var(--nat-surface-alt);
+  border-color: #cfc8b8;
+}
+
+.nat-btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.nat-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.625rem;
+  background-color: var(--nat-whatsapp);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 120ms ease;
+  cursor: pointer;
+}
+
+.nat-btn-whatsapp:hover {
+  background-color: var(--nat-whatsapp-hover);
+}
+
+.nat-btn-whatsapp:active {
+  transform: translateY(1px);
+}
+
+.nat-badge {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
