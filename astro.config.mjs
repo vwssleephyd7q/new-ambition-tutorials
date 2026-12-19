@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://newambitiontutorials.pages.dev',
+  site: 'https://new-ambition-tutorials.pages.dev',
   integrations: [
     sitemap({
       i18n: {
