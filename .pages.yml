@@ -74,6 +74,10 @@ content:
       - name: facebook_url
         label: Facebook URL
         type: string
+      - name: gallery
+        label: Classroom & Centre Gallery Photos
+        type: image
+        list: true
 
   - name: courses
     label: Courses & Batches

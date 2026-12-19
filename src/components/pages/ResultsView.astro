@@ -15,14 +15,21 @@ const isHi = lang === 'hi';
 
 const results = (await getCollection('results')).sort((a, b) => a.data.order - b.data.order);
 
-const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-let uploadedImages: string[] = [];
-if (fs.existsSync(uploadsDir)) {
-  uploadedImages = fs
-    .readdirSync(uploadsDir)
-    .filter((file) => /\.(jpg|jpeg|png|webp|avif)$/i.test(file))
-    .map((file) => `/uploads/${file}`);
-}
+// Load only from dedicated public/uploads/gallery/ folder + explicit site.gallery list
+// (never from public/uploads/ root, so logos and teacher photos never leak into the gallery)
+const galleryDir = path.join(process.cwd(), 'public', 'uploads', 'gallery');
+const folderImages = fs.existsSync(galleryDir)
+  ? fs
+      .readdirSync(galleryDir)
+      .filter((file) => /\.(jpg|jpeg|png|webp|avif)$/i.test(file))
+      .map((file) => `/uploads/gallery/${file}`)
+  : [];
+
+const cmsGallery = Array.isArray(site.gallery)
+  ? site.gallery.filter((src): src is string => typeof src === 'string' && src.trim().length > 0)
+  : [];
+
+const uploadedImages = Array.from(new Set([...cmsGallery, ...folderImages]));
 
 const copy = isHi
   ? {
@@ -32,12 +39,16 @@ const copy = isHi
       galleryTitle: 'सेंटर और क्लासरूम गैलरी',
       gallerySub: 'रवींद्रपुरी सेंटर के क्लासरूम, टेस्ट डे और डाउट सेशन की झलक।',
       emptySlots: [
-        { icon: 'meeting-room', title: 'क्लासरूम फोटो (जल्द)', note: 'रवींद्रपुरी सेंटर क्लासरूम — public/uploads/ में फोटो जोड़ें' },
-        { icon: 'science', title: 'Chemistry और Physics सेशन (जल्द)', note: 'डाउट और न्यूमेरिकल प्रैक्टिस — public/uploads/ में फोटो जोड़ें' },
-        { icon: 'assignment', title: 'टेस्ट डे और कॉपी जांच (जल्द)', note: 'हर 15 दिन का चैप्टर टेस्ट — public/uploads/ में फोटो जोड़ें' },
+        { icon: 'meeting-room', title: 'क्लासरूम फोटो (जल्द)', note: 'रवींद्रपुरी सेंटर क्लासरूम — public/uploads/gallery/ में फोटो जोड़ें' },
+        { icon: 'science', title: 'Chemistry और Physics सेशन (जल्द)', note: 'डाउट और न्यूमेरिकल प्रैक्टिस — public/uploads/gallery/ में फोटो जोड़ें' },
+        { icon: 'assignment', title: 'टेस्ट डे और कॉपी जांच (जल्द)', note: 'हर 15 दिन का चैप्टर टेस्ट — public/uploads/gallery/ में फोटो जोड़ें' },
       ],
       ctaTitle: 'डेमो क्लास या बैच की जानकारी चाहिए?',
       ctaBtn: 'क्विक एडमिशन गाइड खोलें',
+      openPhotoAria: 'फोटो बड़ा करके देखें',
+      closeLightboxAria: 'गैलरी बंद करें',
+      prevPhotoAria: 'पिछली फोटो',
+      nextPhotoAria: 'अगली फोटो',
     }
   : {
       pageTitle: 'Results & Centre Gallery',
@@ -46,12 +57,16 @@ const copy = isHi
       galleryTitle: 'Centre & Classroom Gallery',
       gallerySub: 'Photos from our Ravindrapuri classrooms, test days, and doubt sessions.',
       emptySlots: [
-        { icon: 'meeting-room', title: 'Classroom Photo (Pending)', note: 'Add real classroom photo to public/uploads/' },
-        { icon: 'science', title: 'Chemistry & Physics Session (Pending)', note: 'Add real class photo to public/uploads/' },
-        { icon: 'assignment', title: 'Test Day & Review (Pending)', note: 'Add real test session photo to public/uploads/' },
+        { icon: 'meeting-room', title: 'Classroom Photo (Pending)', note: 'Add real classroom photos to public/uploads/gallery/' },
+        { icon: 'science', title: 'Chemistry & Physics Session (Pending)', note: 'Add real class photos to public/uploads/gallery/' },
+        { icon: 'assignment', title: 'Test Day & Review (Pending)', note: 'Add real test session photos to public/uploads/gallery/' },
       ],
       ctaTitle: 'Want to check batch timings or book a demo class?',
       ctaBtn: 'Open Quick Enquiry Guide',
+      openPhotoAria: 'Open photo in full screen',
+      closeLightboxAria: 'Close gallery',
+      prevPhotoAria: 'Previous photo',
+      nextPhotoAria: 'Next photo',
     };
 ---
 
@@ -81,7 +96,7 @@ const copy = isHi
                   src={res.data.photo}
                   alt={name}
                   loading="lazy"
-                  class="w-full h-48 object-cover rounded-xl border border-[var(--nat-border)]"
+                  class="w-full h-48 object-cover object-top rounded-xl border border-[var(--nat-border)]"
                 />
               )}
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -120,16 +135,21 @@ const copy = isHi
 
     {
       uploadedImages.length > 0 ? (
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="nat-gallery-grid">
           {uploadedImages.map((src, i) => (
-            <div class="rounded-2xl overflow-hidden border border-[var(--nat-border)] bg-[var(--nat-bg)]">
+            <button
+              type="button"
+              data-gallery-index={i}
+              aria-label={`${copy.openPhotoAria} (${i + 1} / ${uploadedImages.length})`}
+              class="group rounded-2xl overflow-hidden border border-[var(--nat-border)] bg-[var(--nat-bg)] text-left cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[var(--nat-accent)]"
+            >
               <img
                 src={src}
                 alt={`${site.institute_name} gallery ${i + 1}`}
                 loading="lazy"
-                class="w-full h-56 object-cover"
+                class="w-full h-56 sm:h-64 object-cover transition-transform duration-200 group-hover:scale-[1.02]"
               />
-            </div>
+            </button>
           ))}
         </div>
       ) : (
@@ -154,3 +174,160 @@ const copy = isHi
     </div>
   </div>
 </section>
+
+<!-- Full-Screen Gallery Lightbox Slider -->
+{
+  uploadedImages.length > 0 && (
+    <>
+      <div
+        id="nat-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label={copy.galleryTitle}
+        class="fixed inset-0 z-[1000] bg-black/90 hidden flex-col justify-between p-3 sm:p-6 select-none"
+      >
+        <!-- Top Bar: Counter + Close -->
+        <div class="flex items-center justify-between text-white">
+          <span id="nat-lb-counter" class="text-sm font-semibold px-3 py-1 rounded-full bg-white/10">
+            1 / {uploadedImages.length}
+          </span>
+          <button
+            type="button"
+            id="nat-lb-close"
+            aria-label={copy.closeLightboxAria}
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/15 text-white hover:bg-white/25 cursor-pointer transition-colors"
+          >
+            <Icon name="close" size={22} />
+          </button>
+        </div>
+
+        <!-- Center Stage: Prev + Image + Next -->
+        <div id="nat-lb-stage" class="relative flex-1 flex items-center justify-center my-3 min-h-0">
+          <button
+            type="button"
+            id="nat-lb-prev"
+            aria-label={copy.prevPhotoAria}
+            class="absolute left-1 sm:left-3 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/50 text-white border border-white/20 hover:bg-black/75 cursor-pointer transition-colors"
+          >
+            <Icon name="arrow-back" size={20} />
+          </button>
+
+          <img
+            id="nat-lb-img"
+            src=""
+            alt=""
+            class="max-h-full max-w-full object-contain rounded-lg shadow-2xl"
+          />
+
+          <button
+            type="button"
+            id="nat-lb-next"
+            aria-label={copy.nextPhotoAria}
+            class="absolute right-1 sm:right-3 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/50 text-white border border-white/20 hover:bg-black/75 cursor-pointer transition-colors"
+          >
+            <Icon name="arrow" size={20} />
+          </button>
+        </div>
+
+        <div class="h-4" aria-hidden="true"></div>
+      </div>
+
+      <script type="application/json" id="nat-gallery-data" set:html={JSON.stringify(uploadedImages)} />
+
+      <script is:inline>
+        (function () {
+          var dataEl = document.getElementById('nat-gallery-data');
+          var grid = document.getElementById('nat-gallery-grid');
+          var lightbox = document.getElementById('nat-lightbox');
+          var stage = document.getElementById('nat-lb-stage');
+          var imgEl = document.getElementById('nat-lb-img');
+          var counterEl = document.getElementById('nat-lb-counter');
+          var closeBtn = document.getElementById('nat-lb-close');
+          var prevBtn = document.getElementById('nat-lb-prev');
+          var nextBtn = document.getElementById('nat-lb-next');
+
+          if (!dataEl || !grid || !lightbox || !imgEl || !counterEl || !closeBtn || !prevBtn || !nextBtn) return;
+
+          var images = JSON.parse(dataEl.textContent || '[]');
+          if (!images.length) return;
+
+          var current = 0;
+          var touchStartX = 0;
+
+          function showIndex(idx) {
+            current = (idx + images.length) % images.length;
+            imgEl.setAttribute('src', images[current]);
+            imgEl.setAttribute('alt', 'Gallery photo ' + (current + 1) + ' of ' + images.length);
+            counterEl.textContent = (current + 1) + ' / ' + images.length;
+          }
+
+          function openLightbox(idx) {
+            document.dispatchEvent(new CustomEvent('nat:close-overlays', { detail: { source: 'lightbox' } }));
+            showIndex(idx);
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            closeBtn.focus();
+          }
+
+          function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+          }
+
+          grid.addEventListener('click', function (e) {
+            var btn = e.target && e.target.closest ? e.target.closest('[data-gallery-index]') : null;
+            if (!btn) return;
+            var idx = parseInt(btn.getAttribute('data-gallery-index') || '0', 10);
+            openLightbox(idx);
+          });
+
+          prevBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            showIndex(current - 1);
+          });
+
+          nextBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            showIndex(current + 1);
+          });
+
+          closeBtn.addEventListener('click', closeLightbox);
+
+          if (stage) {
+            stage.addEventListener('click', function (e) {
+              if (e.target === stage) closeLightbox();
+            });
+          }
+
+          document.addEventListener('keydown', function (e) {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowLeft') showIndex(current - 1);
+            else if (e.key === 'ArrowRight') showIndex(current + 1);
+          });
+
+          lightbox.addEventListener('touchstart', function (e) {
+            if (e.changedTouches && e.changedTouches[0]) {
+              touchStartX = e.changedTouches[0].clientX;
+            }
+          }, { passive: true });
+
+          lightbox.addEventListener('touchend', function (e) {
+            if (!e.changedTouches || !e.changedTouches[0]) return;
+            var dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 40) {
+              if (dx < 0) showIndex(current + 1);
+              else showIndex(current - 1);
+            }
+          }, { passive: true });
+
+          document.addEventListener('nat:close-overlays', function (e) {
+            if (!e.detail || e.detail.source !== 'lightbox') {
+              closeLightbox();
+            }
+          });
+        })();
+      </script>
+    </>
+  )
+}
