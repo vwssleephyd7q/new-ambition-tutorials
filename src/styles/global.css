@@ -72,6 +72,8 @@
   color: #ffffff;
   font-weight: 600;
   line-height: 1.6;
+  white-space: nowrap;
+  overflow-wrap: normal;
   text-decoration: none;
   transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
   cursor: pointer;
@@ -98,6 +100,8 @@
   border: 1px solid var(--nat-border);
   font-weight: 600;
   line-height: 1.6;
+  white-space: nowrap;
+  overflow-wrap: normal;
   text-decoration: none;
   transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
   cursor: pointer;
@@ -124,9 +128,17 @@
   color: #ffffff;
   font-weight: 600;
   line-height: 1.6;
+  white-space: nowrap;
+  overflow-wrap: normal;
   text-decoration: none;
   transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
   cursor: pointer;
+}
+
+.nat-btn-primary svg,
+.nat-btn-secondary svg,
+.nat-btn-whatsapp svg {
+  flex-shrink: 0;
 }
 
 .nat-btn-whatsapp:hover {

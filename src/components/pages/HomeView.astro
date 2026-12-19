@@ -232,20 +232,20 @@ const copy = isHi
         <div
           data-hero-enter
           style="--enter-delay: 150ms;"
-          class="flex flex-wrap gap-3 pt-2"
+          class="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2"
         >
           <button
             type="button"
             data-open-enquiry
             data-enquiry-intent="batches"
-            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white text-[#162D4A] font-bold text-sm sm:text-base hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-white text-[#162D4A] font-bold text-sm sm:text-base whitespace-nowrap hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
           >
             <Icon name="book" size={19} />
             <span>{copy.ctaGuide}</span>
           </button>
           <a
             href={`tel:${site.phone_tel}`}
-            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-sm sm:text-base hover:bg-white/20 active:scale-[0.98] transition-all no-underline"
+            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-sm sm:text-base whitespace-nowrap hover:bg-white/20 active:scale-[0.98] transition-all no-underline"
           >
             <Icon name="phone" size={19} />
             <span>{copy.ctaCall}</span>
@@ -646,19 +646,19 @@ const copy = isHi
           <p><span class="font-semibold text-white">{copy.visitHoursLabel}:</span> {hours}</p>
         </div>
       </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
+      <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 shrink-0">
         <a
           href={`https://wa.me/${site.whatsapp_number}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="nat-btn-whatsapp"
+          class="nat-btn-whatsapp w-full sm:w-auto"
         >
           <Icon name="whatsapp" size={19} />
           <span>{copy.visitWa}</span>
         </a>
         <a
           href={admissionsHref}
-          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white text-[#162D4A] font-semibold text-sm hover:bg-slate-100 active:scale-[0.98] transition-all no-underline"
+          class="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-white text-[#162D4A] font-semibold text-sm whitespace-nowrap hover:bg-slate-100 active:scale-[0.98] transition-all no-underline"
         >
           <Icon name="directions" size={18} />
           <span>{copy.visitAdmissions}</span>

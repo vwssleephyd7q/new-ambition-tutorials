@@ -187,16 +187,16 @@ function getMatchBoards(board: string): string {
               <div class="text-sm pt-1" set:html={bodyHtml} />
             </div>
 
-            <div class="pt-2 border-t border-[var(--nat-border)] flex flex-wrap gap-2.5">
-              <a href={courseUrl} class="nat-btn-primary text-sm">
+            <div class="pt-2 border-t border-[var(--nat-border)] flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
+              <a href={courseUrl} class="nat-btn-primary w-full sm:w-auto text-sm">
                 <span>{copy.detailsBtn}</span>
                 <Icon name="arrow" size={16} />
               </a>
-              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp flex-1 text-sm">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp w-full sm:w-auto sm:flex-1 text-sm">
                 <Icon name="whatsapp" size={18} />
                 <span>{copy.waBtn}</span>
               </a>
-              <a href={`tel:${site.phone_tel}`} class="nat-btn-secondary text-sm">
+              <a href={`tel:${site.phone_tel}`} class="nat-btn-secondary w-full sm:w-auto text-sm">
                 <Icon name="phone" size={18} class="text-[var(--nat-accent)]" />
                 <span>{site.phone_display}</span>
               </a>
@@ -217,12 +217,12 @@ function getMatchBoards(board: string): string {
     </div>
     <h2 class="text-lg font-bold text-[var(--nat-ink)]">{copy.emptyTitle}</h2>
     <p class="text-sm text-[var(--nat-muted)]">{copy.emptyBody}</p>
-    <div class="flex flex-wrap justify-center gap-3 pt-2">
-      <a href={`https://wa.me/${site.whatsapp_number}`} target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp text-sm">
+    <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+      <a href={`https://wa.me/${site.whatsapp_number}`} target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp w-full sm:w-auto text-sm">
         <Icon name="whatsapp" size={17} />
         <span>{copy.waBtn}</span>
       </a>
-      <a href={`tel:${site.phone_tel}`} class="nat-btn-secondary text-sm">
+      <a href={`tel:${site.phone_tel}`} class="nat-btn-secondary w-full sm:w-auto text-sm">
         <Icon name="phone" size={17} />
         <span>{copy.callBtn}</span>
       </a>

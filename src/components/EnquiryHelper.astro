@@ -463,9 +463,9 @@ const payload = {
           '<ul class="space-y-1.5 text-xs text-[var(--nat-ink)]">' +
           L.admissionsSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') +
           '</ul>' +
-          '<div class="flex flex-wrap gap-2 pt-1">' +
-          '<a href="' + admHref + '" class="nat-btn-primary text-xs flex-1">' + esc(L.viewAdmissionsPage) + '</a>' +
-          '<a href="' + waLink(L.demoWaText) + '" target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp text-xs flex-1">' + SVGS.whatsapp + '<span>' + esc(L.askOnWa) + '</span></a>' +
+          '<div class="flex flex-col sm:flex-row gap-2 pt-1">' +
+          '<a href="' + admHref + '" class="nat-btn-primary w-full sm:flex-1 text-xs">' + esc(L.viewAdmissionsPage) + '</a>' +
+          '<a href="' + waLink(L.demoWaText) + '" target="_blank" rel="noopener noreferrer" class="nat-btn-whatsapp w-full sm:flex-1 text-xs">' + SVGS.whatsapp + '<span>' + esc(L.askOnWa) + '</span></a>' +
           '</div></div>';
       } else if (state.intent === 'results') {
         var resHref = state.lang === 'hi' ? '/hi/results' : '/results';
@@ -483,12 +483,12 @@ const payload = {
           '<div class="p-3.5 rounded-xl border border-[var(--nat-border)] bg-[var(--nat-bg)] space-y-2.5">' +
           '<p class="text-sm font-semibold text-[var(--nat-ink)]">' + esc(addr) + '</p>' +
           '<p class="text-xs text-[var(--nat-muted)]">' + esc(hrs) + '</p>' +
-          '<div class="flex flex-wrap gap-2 pt-1">' +
-          '<a href="tel:' + esc(DATA.site.phone_tel) + '" class="nat-btn-secondary text-xs flex-1">' +
+          '<div class="flex flex-col sm:flex-row gap-2 pt-1">' +
+          '<a href="tel:' + esc(DATA.site.phone_tel) + '" class="nat-btn-secondary w-full sm:flex-1 text-xs">' +
           SVGS.phone +
           '<span>' + esc(DATA.site.phone_display) + '</span></a>' +
           (DATA.site.maps_url
-            ? '<a href="' + esc(DATA.site.maps_url) + '" target="_blank" rel="noopener noreferrer" class="nat-btn-primary text-xs flex-1">' + esc(L.openMaps) + '</a>'
+            ? '<a href="' + esc(DATA.site.maps_url) + '" target="_blank" rel="noopener noreferrer" class="nat-btn-primary w-full sm:flex-1 text-xs">' + esc(L.openMaps) + '</a>'
             : '') +
           '</div></div>';
       } else if (state.intent === 'demo') {

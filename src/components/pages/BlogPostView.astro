@@ -92,13 +92,13 @@ const copy = isHi
     data-copied-label={copy.copiedLink}
   >
     <span class="text-xs sm:text-sm font-semibold text-[var(--nat-muted)]">{copy.shareLabel}</span>
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full sm:w-auto">
       <a
         id="nat-blog-wa-share"
         href={`https://wa.me/?text=${encodeURIComponent(title)}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="nat-btn-secondary text-xs sm:text-sm"
+        class="nat-btn-secondary w-full sm:w-auto text-xs sm:text-sm"
       >
         <Icon name="whatsapp" size={16} class="text-[var(--nat-whatsapp)]" />
         <span>{copy.shareWa}</span>
@@ -107,7 +107,7 @@ const copy = isHi
       <button
         type="button"
         id="nat-blog-copy-btn"
-        class="nat-btn-secondary text-xs sm:text-sm"
+        class="nat-btn-secondary w-full sm:w-auto text-xs sm:text-sm"
       >
         <span id="nat-blog-copy-icon">
           <Icon name="copy" size={16} class="text-[var(--nat-accent)]" />
@@ -180,8 +180,8 @@ const copy = isHi
 
   <aside class="mt-8 p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <p class="font-bold text-base text-[var(--nat-ink)]">{copy.ctaTitle}</p>
-    <div class="flex flex-wrap gap-2.5 shrink-0">
-      <button type="button" data-open-enquiry class="nat-btn-primary text-sm">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 shrink-0">
+      <button type="button" data-open-enquiry class="nat-btn-primary w-full sm:w-auto text-sm">
         <Icon name="book" size={17} />
         <span>{copy.ctaGuide}</span>
       </button>
@@ -189,7 +189,7 @@ const copy = isHi
         href={`https://wa.me/${site.whatsapp_number}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="nat-btn-whatsapp text-sm"
+        class="nat-btn-whatsapp w-full sm:w-auto text-sm"
       >
         <Icon name="whatsapp" size={17} />
         <span>{copy.ctaWa}</span>

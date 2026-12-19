@@ -148,12 +148,12 @@ const copy = isHi
             <Icon name="phone" size={18} class="text-[var(--nat-accent)]" />
             <span>{copy.callBtn}</span>
           </a>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-open-enquiry data-enquiry-intent="batches" class="nat-btn-secondary text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" data-open-enquiry data-enquiry-intent="batches" class="nat-btn-secondary w-full text-xs">
               <Icon name="book" size={16} class="text-[var(--nat-accent)]" />
               <span>{copy.guideBtn}</span>
             </button>
-            <a href={admissionsHref} class="nat-btn-secondary text-xs">
+            <a href={admissionsHref} class="nat-btn-secondary w-full text-xs">
               <Icon name="how-to-reg" size={16} class="text-[var(--nat-accent)]" />
               <span>{copy.admissionsBtn}</span>
             </a>
