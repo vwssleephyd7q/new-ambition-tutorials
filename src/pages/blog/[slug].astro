@@ -20,6 +20,7 @@ const { post } = Astro.props;
   title={`${post.data.title_en} | ${site.institute_name}`}
   description={post.data.summary_en}
   altPath={`/hi/blog/${post.slug}`}
+  ogImage={post.data.cover_image}
 >
   <BlogPostView lang="en" post={post} />
 </BaseLayout>

@@ -98,7 +98,7 @@ const directionsText =
           </a>
         </div>
 
-        <div class="pt-1 flex flex-wrap items-center gap-3 text-sm">
+        <div class="pt-1 space-y-3">
           <a
             href={mapsHref}
             target="_blank"
@@ -108,26 +108,42 @@ const directionsText =
             <Icon name="directions" size={16} />
             <span>{directionsText}</span>
           </a>
-          {hasInstagram && (
+
+          <!-- Icon-only Social & Phone Quick Row -->
+          <div class="flex items-center gap-2.5">
+            {hasInstagram && (
+              <a
+                href={site.instagram_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                class="w-11 h-11 rounded-xl border border-[var(--nat-border)] bg-[var(--nat-bg)] text-[var(--nat-ink)] flex items-center justify-center hover:bg-[var(--nat-surface-alt)] hover:text-[var(--nat-accent)] active:scale-[0.98] transition-all shrink-0"
+              >
+                <Icon name="instagram" size={19} />
+              </a>
+            )}
+            {hasFacebook && (
+              <a
+                href={site.facebook_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+                class="w-11 h-11 rounded-xl border border-[var(--nat-border)] bg-[var(--nat-bg)] text-[var(--nat-ink)] flex items-center justify-center hover:bg-[var(--nat-surface-alt)] hover:text-[var(--nat-accent)] active:scale-[0.98] transition-all shrink-0"
+              >
+                <Icon name="facebook" size={19} />
+              </a>
+            )}
             <a
-              href={site.instagram_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-sm text-[var(--nat-accent)] hover:underline min-h-[36px]"
+              href={`tel:${site.phone_tel}`}
+              aria-label={`Call ${site.phone_display}`}
+              title={site.phone_display}
+              class="w-11 h-11 rounded-xl border border-[var(--nat-border)] bg-[var(--nat-bg)] text-[var(--nat-ink)] flex items-center justify-center hover:bg-[var(--nat-surface-alt)] hover:text-[var(--nat-accent)] active:scale-[0.98] transition-all shrink-0"
             >
-              <span>Instagram</span>
+              <Icon name="phone" size={19} />
             </a>
-          )}
-          {hasFacebook && (
-            <a
-              href={site.facebook_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-sm text-[var(--nat-accent)] hover:underline min-h-[36px]"
-            >
-              <span>Facebook</span>
-            </a>
-          )}
+          </div>
         </div>
       </div>
     </div>

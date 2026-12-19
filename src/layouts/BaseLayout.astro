@@ -13,9 +13,10 @@ interface Props {
   title: string;
   description: string;
   altPath: string;
+  ogImage?: string;
 }
 
-const { lang, title, description, altPath } = Astro.props;
+const { lang, title, description, altPath, ogImage = '/og-image.jpg' } = Astro.props;
 
 const baseOrigin = Astro.site ? Astro.site.toString() : Astro.url.origin;
 const currentPath = Astro.url.pathname;
@@ -24,6 +25,7 @@ const enPath = lang === 'en' ? currentPath : altPath;
 const hiPath = lang === 'hi' ? currentPath : altPath;
 const enUrl = new URL(enPath, baseOrigin).toString();
 const hiUrl = new URL(hiPath, baseOrigin).toString();
+const ogImageUrl = new URL(ogImage || '/og-image.jpg', baseOrigin).toString();
 
 const siteDisplayName = lang === 'hi' ? site.institute_name_hi : site.institute_name;
 
@@ -73,6 +75,15 @@ const orgSchema = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
     <meta property="og:locale:alternate" content={lang === 'hi' ? 'en_IN' : 'hi_IN'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="icon" type="image/png" href="/uploads/New-Ambition-tutorials-logo-1.png" />
 
