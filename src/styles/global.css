@@ -39,6 +39,27 @@
   }
 }
 
+/* Subtle academic background textures */
+.nat-hero-bg {
+  background-color: #162d4a;
+  background-image:
+    radial-gradient(ellipse at 82% 18%, rgba(56, 102, 160, 0.34), transparent 58%),
+    radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.nat-cream-bg {
+  background-color: var(--nat-bg);
+  background-image: radial-gradient(rgba(30, 58, 95, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.nat-soft-wash {
+  background-color: var(--nat-surface-alt);
+  background-image: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.72), transparent 55%);
+}
+
+/* Tactile Buttons */
 .nat-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -52,7 +73,7 @@
   font-weight: 600;
   line-height: 1.6;
   text-decoration: none;
-  transition: background-color 150ms ease, transform 120ms ease;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
   cursor: pointer;
 }
 
@@ -61,7 +82,7 @@
 }
 
 .nat-btn-primary:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .nat-btn-secondary {
@@ -78,7 +99,7 @@
   font-weight: 600;
   line-height: 1.6;
   text-decoration: none;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
   cursor: pointer;
 }
 
@@ -88,7 +109,7 @@
 }
 
 .nat-btn-secondary:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .nat-btn-whatsapp {
@@ -104,7 +125,7 @@
   font-weight: 600;
   line-height: 1.6;
   text-decoration: none;
-  transition: background-color 150ms ease, transform 120ms ease;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
   cursor: pointer;
 }
 
@@ -113,7 +134,21 @@
 }
 
 .nat-btn-whatsapp:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
+}
+
+/* Tactile Card Lift */
+.nat-card-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+@media (hover: hover) {
+  .nat-card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 12px 24px -10px rgba(22, 45, 74, 0.12),
+      0 4px 10px -4px rgba(22, 45, 74, 0.06);
+  }
 }
 
 .nat-badge {
@@ -122,4 +157,53 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Lightweight Scroll-Reveal & Hero Entrance (zero CLS) */
+@keyframes natFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nat-js [data-hero-enter] {
+  opacity: 0;
+  animation: natFadeUp 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.nat-js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.nat-js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nat-js [data-hero-enter],
+  .nat-js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nat-card-lift,
+  .nat-btn-primary,
+  .nat-btn-secondary,
+  .nat-btn-whatsapp {
+    transition: none !important;
+    transform: none !important;
+  }
 }

@@ -210,30 +210,42 @@ const copy = isHi
     };
 ---
 
-<!-- 1. Full-Width Deep Navy Hero Band -->
-<section class="bg-[#162D4A] text-white">
-  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-16">
+<!-- 1. Textured Deep Navy Hero Band -->
+<section class="nat-hero-bg text-white relative">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-8 space-y-4">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.25]">
+        <h1
+          data-hero-enter
+          style="--enter-delay: 0ms;"
+          class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.25]"
+        >
           {copy.heroTitle}
         </h1>
-        <p class="text-base sm:text-lg text-slate-200 leading-[1.65] max-w-2xl">
+        <p
+          data-hero-enter
+          style="--enter-delay: 80ms;"
+          class="text-base sm:text-lg text-slate-200 leading-[1.65] max-w-2xl"
+        >
           {copy.heroSubtitle}
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
+        <div
+          data-hero-enter
+          style="--enter-delay: 150ms;"
+          class="flex flex-wrap gap-3 pt-2"
+        >
           <button
             type="button"
             data-open-enquiry
             data-enquiry-intent="batches"
-            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white text-[#162D4A] font-bold text-sm sm:text-base hover:bg-slate-100 transition-colors cursor-pointer"
+            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white text-[#162D4A] font-bold text-sm sm:text-base hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
           >
             <Icon name="book" size={19} />
             <span>{copy.ctaGuide}</span>
           </button>
           <a
             href={`tel:${site.phone_tel}`}
-            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-sm sm:text-base hover:bg-white/20 transition-colors no-underline"
+            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-sm sm:text-base hover:bg-white/20 active:scale-[0.98] transition-all no-underline"
           >
             <Icon name="phone" size={19} />
             <span>{copy.ctaCall}</span>
@@ -241,39 +253,49 @@ const copy = isHi
         </div>
       </div>
 
-      <div class="hidden lg:flex lg:col-span-4 justify-end">
+      <div
+        data-hero-enter
+        style="--enter-delay: 120ms;"
+        class="hidden lg:flex lg:col-span-4 justify-end"
+      >
         <img
           src="/uploads/New-Ambition-tutorials-logo-1.png"
           alt={brandName}
-          class="h-40 xl:h-44 w-auto object-contain"
+          class="h-40 xl:h-44 w-auto object-contain drop-shadow-md"
         />
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2. Crisp White Trust Strip (Typographic Stat Blocks) -->
-<section class="bg-[var(--nat-surface)] border-b border-[var(--nat-border)]">
-  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-6 sm:py-7">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-5 lg:gap-8">
-      {
-        copy.trustItems.map((item) => (
-          <div class="border-t-2 border-[var(--nat-accent)] pt-3 space-y-0.5">
-            <p class="font-bold text-sm sm:text-base text-[var(--nat-ink)] leading-[1.4]">{item.stat}</p>
-            <p class="text-xs sm:text-sm text-[var(--nat-muted)] leading-[1.45]">{item.sub}</p>
-          </div>
-        ))
-      }
+<!-- 2. Overlapping Elevated Trust Strip + Subtle Cream Band -->
+<section class="nat-cream-bg pb-10 sm:pb-12">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10">
+    <!-- Overlapping Floating Trust Bar -->
+    <div
+      data-hero-enter
+      style="--enter-delay: 200ms;"
+      class="-mt-8 sm:-mt-10 relative z-10 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-md p-4 sm:p-6"
+    >
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-5 lg:gap-8">
+        {
+          copy.trustItems.map((item) => (
+            <div class="border-t-2 border-[var(--nat-accent)] pt-2.5 space-y-0.5">
+              <p class="font-bold text-sm sm:text-base text-[var(--nat-ink)] leading-[1.4]">{item.stat}</p>
+              <p class="text-xs sm:text-sm text-[var(--nat-muted)] leading-[1.45]">{item.sub}</p>
+            </div>
+          ))
+        }
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- 3. Soft Warm Cream Notice & Featured Courses Band -->
-<section class="bg-[var(--nat-bg)]">
-  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-8">
+    <!-- Active Notice Banner -->
     {
       topNotice && (
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--nat-surface)] border border-[var(--nat-border)] border-l-4 border-l-[var(--nat-accent)] shadow-sm">
+        <div
+          data-reveal
+          class="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] border-l-4 border-l-[var(--nat-accent)] shadow-sm"
+        >
           <div class="flex items-start gap-2.5 min-w-0">
             <Icon name="notice" size={19} class="text-[var(--nat-accent)] mt-0.5" />
             <div class="min-w-0">
@@ -298,8 +320,9 @@ const copy = isHi
       )
     }
 
-    <div class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <!-- Featured Courses Preview -->
+    <div class="mt-8 sm:mt-10 space-y-6">
+      <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.coursesHeading}</h2>
           <p class="text-sm text-[var(--nat-muted)] mt-1">{copy.coursesSub}</p>
@@ -312,10 +335,14 @@ const copy = isHi
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {
-          courses.map((course) => {
+          courses.map((course, idx) => {
             const courseUrl = `${coursesHref}/${course.slug}`;
             return (
-              <article class="p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-sm flex flex-col justify-between gap-3.5">
+              <article
+                data-reveal
+                style={`--reveal-delay: ${idx * 70}ms;`}
+                class="nat-card-lift p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] border-t-4 border-t-[var(--nat-accent)] shadow-sm flex flex-col justify-between gap-3.5"
+              >
                 <div class="space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="nat-badge px-2.5 py-1 rounded-md bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] text-xs font-semibold">
@@ -360,10 +387,10 @@ const copy = isHi
   </div>
 </section>
 
-<!-- 4. Crisp White Results Band -->
-<section class="bg-[var(--nat-surface)] border-y border-[var(--nat-border)]">
-  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+<!-- 3. Crisp White Results Band -->
+<section class="bg-[var(--nat-surface)] border-t border-[var(--nat-border)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12 space-y-6">
+    <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div>
         <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.resultsHeading}</h2>
         <p class="text-sm text-[var(--nat-muted)] mt-1">{copy.resultsSub}</p>
@@ -376,10 +403,14 @@ const copy = isHi
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       {
-        results.map((res) => {
+        results.map((res, idx) => {
           const isTodo = res.body?.includes('TODO');
           return (
-            <article class="p-5 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] space-y-2">
+            <article
+              data-reveal
+              style={`--reveal-delay: ${idx * 75}ms;`}
+              class="nat-card-lift p-5 sm:p-6 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] shadow-sm space-y-2.5"
+            >
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-[var(--nat-accent)]">
                   {isHi ? res.data.exam_hi : res.data.exam_en} · {res.data.year}
@@ -390,12 +421,12 @@ const copy = isHi
                   </span>
                 )}
               </div>
-              <p class="text-lg font-bold text-[var(--nat-ink)]">{res.data.score_or_rank}</p>
+              <p class="text-xl font-bold text-[var(--nat-ink)]">{res.data.score_or_rank}</p>
               <p class="text-sm font-semibold text-[var(--nat-ink)]">
                 {isHi ? res.data.student_name_hi : res.data.student_name_en}
               </p>
               {(isHi ? res.data.quote_hi : res.data.quote_en) && (
-                <p class="text-xs text-[var(--nat-muted)] leading-[1.6]">
+                <p class="text-xs sm:text-sm text-[var(--nat-muted)] leading-[1.6]">
                   "{isHi ? res.data.quote_hi : res.data.quote_en}"
                 </p>
               )}
@@ -407,13 +438,12 @@ const copy = isHi
   </div>
 </section>
 
-<!-- 5. Warm Tinted Google Reviews Showcase (TODO: replace with exact verbatim Google reviews) -->
-<section class="bg-[var(--nat-surface-alt)] border-b border-[var(--nat-border)]">
-  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<!-- 4. Soft Wash Google Reviews Showcase (TODO: replace with exact verbatim Google reviews) -->
+<section class="nat-soft-wash border-y border-[var(--nat-border)]">
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12 space-y-6">
+    <div data-reveal class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1.5">
         <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Google G Badge SVG -->
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white border border-[var(--nat-border)] shadow-sm shrink-0">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
@@ -458,9 +488,12 @@ const copy = isHi
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       {
-        googleReviews.map((rev) => (
-          <article class="p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-sm flex flex-col gap-3.5">
-            <!-- Top Row: Colored Avatar + Name + Date on left, Google G on right -->
+        googleReviews.map((rev, idx) => (
+          <article
+            data-reveal
+            style={`--reveal-delay: ${idx * 75}ms;`}
+            class="nat-card-lift p-5 sm:p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-sm flex flex-col gap-3.5"
+          >
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <span
@@ -485,14 +518,13 @@ const copy = isHi
               </svg>
             </div>
 
-            <!-- Middle Row: 4 or 5 filled amber stars -->
             <div class="flex items-center gap-0.5" aria-label={`${rev.rating} out of 5 stars`}>
-              {Array.from({ length: 5 }).map((_, idx) => (
+              {Array.from({ length: 5 }).map((_, starIdx) => (
                 <svg
                   width="16"
                   height="16"
                   viewBox="0 0 24 24"
-                  fill={idx < rev.rating ? '#f59e0b' : '#e2e8f0'}
+                  fill={starIdx < rev.rating ? '#f59e0b' : '#e2e8f0'}
                   aria-hidden="true"
                 >
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -500,7 +532,6 @@ const copy = isHi
               ))}
             </div>
 
-            <!-- Bottom: Clean Quoted Review Text -->
             <p class="text-sm text-[var(--nat-ink)] leading-[1.7]">“{rev.text}”</p>
           </article>
         ))
@@ -509,37 +540,54 @@ const copy = isHi
   </div>
 </section>
 
-<!-- 6. Crisp White 3-Step Teaching Methodology -->
+<!-- 5. Crisp White Connected 3-Step Teaching Methodology Timeline -->
 <section class="bg-[var(--nat-surface)]">
-  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
-    <div>
+  <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12 space-y-8">
+    <div data-reveal>
       <h2 class="text-2xl font-bold text-[var(--nat-ink)]">{copy.methodHeading}</h2>
       <p class="text-sm text-[var(--nat-muted)] mt-1">{copy.methodSub}</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {
-        copy.methodSteps.map((step) => (
-          <div class="p-5 sm:p-6 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold tracking-wider text-[var(--nat-accent)] bg-[var(--nat-accent-soft)] px-2.5 py-1 rounded-md">
-                {step.num}
-              </span>
-              <Icon name={step.icon} size={22} class="text-[var(--nat-accent)]" />
+    <!-- Connected Stepper: Vertical left-line on mobile, horizontal connector on md+ -->
+    <div class="relative">
+      <!-- Desktop horizontal connector line -->
+      <div
+        class="hidden md:block absolute top-5 left-6 right-6 h-0.5 bg-[var(--nat-border)]"
+        aria-hidden="true"
+      ></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-6 border-l-2 border-[var(--nat-border)] pl-5 ml-3 md:border-l-0 md:pl-0 md:ml-0">
+        {
+          copy.methodSteps.map((step, idx) => (
+            <div
+              data-reveal
+              style={`--reveal-delay: ${idx * 80}ms;`}
+              class="relative space-y-3"
+            >
+              <div class="flex items-center gap-3">
+                <span class="relative z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--nat-accent)] text-white font-bold text-sm shadow-sm shrink-0">
+                  {step.num}
+                </span>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[var(--nat-accent-soft)] text-[var(--nat-accent)]">
+                  <Icon name={step.icon} size={20} />
+                </span>
+              </div>
+              <div class="p-5 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] shadow-sm space-y-1.5">
+                <h3 class="text-base font-bold text-[var(--nat-ink)]">{step.title}</h3>
+                <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">{step.desc}</p>
+              </div>
             </div>
-            <h3 class="text-base font-bold text-[var(--nat-ink)]">{step.title}</h3>
-            <p class="text-sm text-[var(--nat-muted)] leading-[1.65]">{step.desc}</p>
-          </div>
-        ))
-      }
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 7. Deep Navy Final CTA Band -->
-<section class="bg-[#162D4A] text-white">
+<!-- 6. Textured Deep Navy Final CTA Band -->
+<section class="nat-hero-bg text-white">
   <div class="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div data-reveal class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div class="space-y-2.5 max-w-2xl">
         <h2 class="text-xl sm:text-2xl font-bold text-white">{copy.visitHeading}</h2>
         <p class="text-sm sm:text-base text-slate-200">{copy.visitSub}</p>
@@ -560,7 +608,7 @@ const copy = isHi
         </a>
         <a
           href={admissionsHref}
-          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white text-[#162D4A] font-semibold text-sm hover:bg-slate-100 transition-colors no-underline"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white text-[#162D4A] font-semibold text-sm hover:bg-slate-100 active:scale-[0.98] transition-all no-underline"
         >
           <Icon name="directions" size={18} />
           <span>{copy.visitAdmissions}</span>

@@ -89,7 +89,7 @@ const copy = isHi
         const quote = isHi ? res.data.quote_hi : res.data.quote_en;
 
         return (
-          <article class="p-5 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] flex flex-col justify-between gap-3">
+          <article class="nat-card-lift p-5 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] shadow-sm flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
               {res.data.photo && (
                 <img

@@ -93,7 +93,7 @@ function formatDate(date: Date): string {
         posts.map((post) => {
           const href = `${prefix}/blog/${post.slug}`;
           return (
-            <article class="p-6 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] flex flex-col justify-between gap-4">
+            <article class="nat-card-lift p-6 rounded-2xl bg-[var(--nat-bg)] border border-[var(--nat-border)] shadow-sm flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--nat-muted)]">
                   <span class="nat-badge px-2.5 py-0.5 rounded bg-[var(--nat-accent-soft)] text-[var(--nat-accent)] font-semibold">
