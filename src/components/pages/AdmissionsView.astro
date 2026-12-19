@@ -12,7 +12,11 @@ const isHi = lang === 'hi';
 
 const address = isHi ? site.address_hi : site.address_en;
 const hours = isHi ? site.hours_hi : site.hours_en;
-const hasMapsUrl = Boolean(site.maps_url && site.maps_url.trim().length > 0);
+const defaultMapsSearchUrl =
+  'https://www.google.com/maps/search/?api=1&query=New+Ambition+Tutorials+Ravindrapuri+Bhelupur+Varanasi+221005';
+const mapsHref = site.maps_url && site.maps_url.trim().length > 0 ? site.maps_url : defaultMapsSearchUrl;
+const mapsEmbedUrl =
+  'https://www.google.com/maps?q=New+Ambition+Tutorials+Ravindrapuri+Bhelupur+Varanasi+221005&output=embed';
 
 const copy = isHi
   ? {
@@ -37,7 +41,6 @@ const copy = isHi
       waBtn: 'व्हाट्सएप पर मैसेज करें',
       guideBtn: 'बैच और फीस चेक करें',
       mapTitle: 'लोकेशन मैप (रवींद्रपुरी, भेलूपुर)',
-      mapPending: 'सटीक Google Maps लिंक/एम्बेड फाउंडर सत्यापन के बाद जोड़ा जाएगा (अग्रिम हॉस्पिटल के पास, रवींद्रपुरी रोड)।',
       mapOpenBtn: 'Google Maps पर देखें',
     }
   : {
@@ -62,7 +65,6 @@ const copy = isHi
       waBtn: 'Message on WhatsApp',
       guideBtn: 'Check Batch & Fees',
       mapTitle: 'Location Map (Ravindrapuri, Bhelupur)',
-      mapPending: 'Exact Google Maps link/embed will be added after founder verification (next to Agrim Hospital, Ravindrapuri Rd).',
       mapOpenBtn: 'Open in Google Maps',
     };
 ---
@@ -142,25 +144,26 @@ const copy = isHi
   </div>
 
   <!-- Map Card -->
-  <div class="p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-3">
+  <div class="p-6 rounded-2xl bg-[var(--nat-surface)] border border-[var(--nat-border)] space-y-4">
     <div class="flex items-center gap-2">
       <Icon name="location" size={20} class="text-[var(--nat-accent)]" />
       <h2 class="text-lg font-bold text-[var(--nat-ink)]">{copy.mapTitle}</h2>
     </div>
-    {
-      hasMapsUrl ? (
-        <div class="space-y-3">
-          <p class="text-sm text-[var(--nat-muted)]">{address}</p>
-          <a href={site.maps_url} target="_blank" rel="noopener noreferrer" class="nat-btn-secondary text-sm">
-            <Icon name="directions" size={18} />
-            <span>{copy.mapOpenBtn}</span>
-          </a>
-        </div>
-      ) : (
-        <div class="p-5 rounded-xl bg-[var(--nat-bg)] border border-dashed border-[var(--nat-border)] text-sm text-[var(--nat-muted)]">
-          {copy.mapPending}
-        </div>
-      )
-    }
+    <p class="text-sm text-[var(--nat-muted)]">{address}</p>
+    <div class="overflow-hidden rounded-xl border border-[var(--nat-border)] bg-[var(--nat-bg)]">
+      <iframe
+        src={mapsEmbedUrl}
+        title={copy.mapTitle}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="w-full h-64 sm:h-80 border-0 block"
+      ></iframe>
+    </div>
+    <div>
+      <a href={mapsHref} target="_blank" rel="noopener noreferrer" class="nat-btn-secondary text-sm">
+        <Icon name="directions" size={18} class="text-[var(--nat-accent)]" />
+        <span>{copy.mapOpenBtn}</span>
+      </a>
+    </div>
   </div>
 </section>
